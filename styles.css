@@ -242,8 +242,8 @@ a {
 /* ---------- Hero ---------- */
 
 .hero {
-    padding-top: clamp(56px, 9vw, 108px);
-    padding-bottom: clamp(48px, 7vw, 92px);
+    padding-top: clamp(52px, 8vw, 96px);
+    padding-bottom: clamp(30px, 4vw, 56px);
 }
 
 .eyebrow {
@@ -298,9 +298,9 @@ a {
 }
 
 .hero-tagline {
-    max-width: 24ch;
+    max-width: 30ch;
     margin: clamp(22px, 3vw, 30px) 0 0;
-    font-size: clamp(1.22rem, 2.5vw, 1.72rem);
+    font-size: clamp(1.2rem, 2.2vw, 1.58rem);
     line-height: 1.36;
     letter-spacing: -0.022em;
     font-weight: 500;
@@ -414,8 +414,8 @@ a {
 /* ---------- Sections ---------- */
 
 .section {
-    padding-top: clamp(52px, 7vw, 88px);
-    padding-bottom: clamp(52px, 7vw, 88px);
+    padding-top: clamp(40px, 5vw, 66px);
+    padding-bottom: clamp(40px, 5vw, 66px);
 }
 
 .section-head {
@@ -769,6 +769,7 @@ a {
     background: #fff;
     border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
     box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--c) 60%, transparent);
+    color: var(--c);
     font-size: 18px;
     line-height: 1;
 }
@@ -777,7 +778,7 @@ a {
 
 .repo-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(228px, 1fr));
     gap: 16px;
 }
 
