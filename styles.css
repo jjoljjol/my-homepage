@@ -1449,7 +1449,7 @@ body.board-locked {
 .board-prose blockquote {
     margin: 1.2em 0;
     padding: 2px 0 2px 16px;
-    border-left: 3px solid var(--mint-soft);
+    border-left: 3px solid rgba(15, 159, 120, 0.32);
     color: var(--ink-2);
 }
 
