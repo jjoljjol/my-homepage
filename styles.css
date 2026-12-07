@@ -1101,7 +1101,7 @@ a {
 
 @media (max-width: 420px) {
     .hero h1 {
-        font-size: clamp(2.8rem, 16vw, 3.6rem);
+        font-size: clamp(2.5rem, 13vw, 3.2rem);
     }
 
     .about-list li {
