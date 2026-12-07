@@ -25,6 +25,9 @@
     --gold: #c1901a;
     --gold-ink: #8a6410;
     --gold-soft: #fbf2dd;
+    --amber: #c2711b;
+    --amber-ink: #8f4f0c;
+    --amber-soft: #fdf1e2;
 
     --radius: 22px;
     --radius-sm: 12px;
@@ -715,6 +718,12 @@ a {
     --accent-soft: var(--gold-soft);
 }
 
+.app-amber {
+    --accent: var(--amber);
+    --accent-ink: var(--amber-ink);
+    --accent-soft: var(--amber-soft);
+}
+
 .app-meta {
     display: flex;
     flex-wrap: wrap;
@@ -1122,6 +1131,106 @@ a {
     100% {
         width: 72%;
     }
+}
+
+/* ---------- C·H·N·O Timer visual ---------- */
+
+.caffeine-visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(180px, 23vw, 240px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.4) 60%, transparent 74%),
+        conic-gradient(from 165deg, rgba(194, 113, 27, 0.17), transparent 46%, rgba(194, 113, 27, 0.17));
+}
+
+.caffeine-frame {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.9em;
+    width: 76%;
+    aspect-ratio: 9 / 13;
+    padding: 10% 10%;
+    border-radius: 16px;
+    background: linear-gradient(160deg, #0b121a 0%, #131c26 100%);
+    border: 1px solid color-mix(in srgb, var(--accent) 46%, transparent);
+    box-shadow: 0 20px 36px -24px rgba(14, 31, 26, 0.6);
+    font-size: clamp(7px, 1.15vw, 9.5px);
+    line-height: 1.25;
+    color: #eef2f6;
+}
+
+.caffeine-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8em;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: rgba(238, 242, 246, 0.52);
+}
+
+.caffeine-value {
+    font-size: 2.55em;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #ffb454;
+}
+
+.caffeine-value span {
+    margin-left: 0.14em;
+    font-size: 0.4em;
+    font-weight: 700;
+    color: #ff8a3d;
+    letter-spacing: 0;
+}
+
+.caffeine-label {
+    font-size: 0.82em;
+    font-weight: 600;
+    color: #5de8b3;
+}
+
+.caffeine-curve {
+    width: 100%;
+    height: auto;
+    margin-top: 0.15em;
+}
+
+.caffeine-limit {
+    stroke: rgba(93, 232, 179, 0.55);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 3;
+    vector-effect: non-scaling-stroke;
+}
+
+.caffeine-line {
+    fill: none;
+    stroke: #ffb454;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.caffeine-bar {
+    height: 0.4em;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+.caffeine-bar span {
+    display: block;
+    height: 100%;
+    width: 72%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #ffb454, #ff8a3d);
+    opacity: 0.85;
 }
 
 /* ---------- Open source ---------- */
@@ -2017,7 +2126,8 @@ body.board-locked {
 
     .radar,
     .deck-visual,
-    .vocab-visual {
+    .vocab-visual,
+    .caffeine-visual {
         width: 150px;
     }
 
@@ -2128,7 +2238,8 @@ body.board-locked {
 
     .radar,
     .deck-visual,
-    .vocab-visual {
+    .vocab-visual,
+    .caffeine-visual {
         width: 168px;
     }
 
