@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy · Heart-beat</title>
+    <meta name="description" content="Heart-beat Privacy Policy — an 18+ blind proximity radar. No sign-up, no photos, precise location used only for distance.">
+    <meta name="theme-color" content="#fdf6f8">
+    <style>
+        :root {
+            --base: #fdf6f8;
+            --card: #ffffff;
+            --ink: #331f2a;
+            --ink-soft: #6a5360;
+            --ink-faint: #9b8491;
+            --rose: #e8547c;
+            --lav: #8b7fd4;
+            --rose-soft: #fdeaf0;
+            --lav-soft: #f1eefc;
+            --line: #f2dfe6;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            background: var(--base);
+            color: var(--ink);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.78;
+            overflow-wrap: break-word;
+        }
+
+        .wrap {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 20px 72px;
+        }
+
+        header.top {
+            padding: 44px 0 26px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .03em;
+            color: var(--rose);
+            background: var(--rose-soft);
+            border-radius: 999px;
+            padding: 6px 14px 6px 12px;
+        }
+
+        h1 {
+            margin: 18px 0 8px;
+            font-size: 27px;
+            line-height: 1.35;
+            letter-spacing: -0.01em;
+        }
+
+        .meta {
+            color: var(--ink-faint);
+            font-size: 13.5px;
+        }
+
+        .summary {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 20px 22px;
+            margin: 24px 0 34px;
+        }
+
+        .summary p {
+            margin: 0 0 10px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .summary ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .summary li {
+            position: relative;
+            padding-left: 22px;
+            margin: 7px 0;
+            font-size: 14.5px;
+            color: var(--ink-soft);
+        }
+
+        .summary li::before {
+            content: "•";
+            position: absolute;
+            left: 4px;
+            color: var(--rose);
+            font-weight: 700;
+        }
+
+        nav.toc {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 18px 22px 20px;
+            margin-bottom: 40px;
+        }
+
+        nav.toc p {
+            margin: 0 0 10px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            color: var(--ink-faint);
+            text-transform: uppercase;
+        }
+
+        nav.toc ol {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 14px;
+            columns: 2;
+            column-gap: 18px;
+        }
+
+        nav.toc li {
+            margin: 4px 0;
+        }
+
+        nav.toc a {
+            color: var(--ink-soft);
+            text-decoration: none;
+        }
+
+        nav.toc a:hover {
+            color: var(--rose);
+        }
+
+        section {
+            margin: 0 0 38px;
+        }
+
+        h2 {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin: 0 0 12px;
+            font-size: 18.5px;
+            line-height: 1.45;
+            letter-spacing: -0.01em;
+        }
+
+        h2 .num {
+            flex: none;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--rose);
+            background: var(--rose-soft);
+            border-radius: 7px;
+            padding: 2px 8px;
+            transform: translateY(-2px);
+        }
+
+        h3 {
+            margin: 22px 0 8px;
+            font-size: 15px;
+            color: var(--ink);
+        }
+
+        p {
+            margin: 0 0 12px;
+            color: var(--ink-soft);
+            font-size: 15px;
+        }
+
+        ul.list,
+        ol.list {
+            margin: 0 0 14px;
+            padding-left: 20px;
+            color: var(--ink-soft);
+            font-size: 15px;
+        }
+
+        ul.list li,
+        ol.list li {
+            margin: 6px 0;
+        }
+
+        strong {
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .note {
+            background: var(--lav-soft);
+            border-left: 3px solid var(--lav);
+            border-radius: 0 12px 12px 0;
+            padding: 14px 18px;
+            margin: 16px 0;
+        }
+
+        .note p {
+            margin: 0;
+            color: #3d3566;
+            font-size: 14.5px;
+        }
+
+        .note p + p {
+            margin-top: 8px;
+        }
+
+        .warn {
+            background: var(--rose-soft);
+            border-left: 3px solid var(--rose);
+            border-radius: 0 12px 12px 0;
+            padding: 14px 18px;
+            margin: 16px 0;
+        }
+
+        .warn p {
+            margin: 0;
+            color: #6b2038;
+            font-size: 14.5px;
+        }
+
+        .warn p + p {
+            margin-top: 8px;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: var(--card);
+            margin-bottom: 16px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 480px;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            padding: 11px 14px;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid var(--line);
+            color: var(--ink-soft);
+        }
+
+        th {
+            background: #fefafb;
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        footer {
+            margin-top: 46px;
+            padding-top: 22px;
+            border-top: 1px solid var(--line);
+            color: var(--ink-faint);
+            font-size: 13.5px;
+        }
+
+        footer a {
+            color: var(--rose);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        a.mail {
+            color: var(--rose);
+            text-decoration: none;
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        code {
+            background: #f7eff3;
+            border-radius: 5px;
+            padding: 1px 5px;
+            font-size: 13px;
+            color: #6b2038;
+        }
+
+        @media (max-width: 520px) {
+            body {
+                font-size: 15.5px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            nav.toc ol {
+                columns: 1;
+            }
+
+            .wrap {
+                padding: 0 16px 56px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <header class="top">
+            <span class="brand">♥ Heart-beat</span>
+            <h1>Privacy Policy</h1>
+            <div class="meta">Effective date: 7 December 2026 · Version 1.0</div>
+        </header>
+
+        <div class="summary">
+            <p>The short version</p>
+            <ul>
+                <li><strong>No sign-up.</strong> We do not ask for your name, email address, phone number or photos.</li>
+                <li><strong>No photos, ever.</strong> You share tags and text only. The app has no photo upload at all.</li>
+                <li><strong>Adults only.</strong> Heart-beat is for people aged 18 or over.</li>
+                <li>Your precise location is used <strong>only to calculate distance</strong>, is kept for a few minutes
+                    as "active" and is deleted within 24 hours.</li>
+                <li>Chats and matches disappear automatically. You can delete everything instantly in the app.</li>
+            </ul>
+        </div>
+
+        <nav class="toc" aria-label="Contents">
+            <p>Contents</p>
+            <ol>
+                <li><a href="#s1">Who we are</a></li>
+                <li><a href="#s2">Information you give us</a></li>
+                <li><a href="#s3">Information collected automatically</a></li>
+                <li><a href="#s4">Location and Bluetooth</a></li>
+                <li><a href="#s5">How we use information</a></li>
+                <li><a href="#s6">Retention and deletion</a></li>
+                <li><a href="#s7">Sharing and third parties</a></li>
+                <li><a href="#s8">International transfers</a></li>
+                <li><a href="#s9">Your rights</a></li>
+                <li><a href="#s10">Security</a></li>
+                <li><a href="#s11">Ads and device identifiers</a></li>
+                <li><a href="#s12">Age limit, child safety and CSAE</a></li>
+                <li><a href="#s13">Changes to this policy</a></li>
+                <li><a href="#s14">Contact</a></li>
+            </ol>
+        </nav>
+
+        <section id="s1">
+            <h2><span class="num">01</span>Who we are</h2>
+            <p>Heart-beat (the "app", "we", "us") is an adults-only social discovery app that helps people who are
+                physically near each other notice each other without photos, names or profiles. It is operated by
+                Park Jongbong, an individual developer based in the Republic of Korea ("the operator").</p>
+            <p>This policy explains what we collect, why, how long we keep it and what you can do about it. It applies
+                to the app and to this website. It is written to meet the Google Play requirements and the data
+                protection laws that apply to our users, including the Personal Data Protection Act B.E. 2562 (2019)
+                of Thailand ("PDPA Thailand") and the Personal Data Protection Act 2012 of Singapore ("PDPA
+                Singapore").</p>
+            <p>Where the laws of your country give you stronger rights than this policy, those laws apply.</p>
+        </section>
+
+        <section id="s2">
+            <h2><span class="num">02</span>Information you give us</h2>
+            <p>The app has no account creation. When you first open it, you confirm that you are 18 or older and accept
+                the Terms of Service and this policy, then choose a set of tags.</p>
+            <h3>Profile tags</h3>
+            <ul class="list">
+                <li>Gender, age band, smoking, height range, style, and your current state ("right now")</li>
+                <li>Optional deeper tags if you choose to add them: body type, drinking, active hours, weekends, energy,
+                    talking style, texting style, interests</li>
+                <li>The tags you would like to see in others, and your minimum match threshold</li>
+            </ul>
+            <p>These tags are stored on your device and a copy of the matching-relevant tags is stored on our server so
+                other nearby devices can be matched against them. They contain no name, contact details, photo or
+                precise address.</p>
+            <h3>What we never ask for</h3>
+            <ul class="list">
+                <li>Your name, email address, phone number, postal address or date of birth</li>
+                <li>Photos, videos, voice messages or files — <strong>the app has no image or media upload
+                        feature</strong></li>
+                <li>Your contacts, call logs, SMS, calendar or health data</li>
+                <li>Payment details — the app is free and has no in-app purchases</li>
+            </ul>
+        </section>
+
+        <section id="s3">
+            <h2><span class="num">03</span>Information collected automatically</h2>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>What</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Anonymous user ID</td>
+                            <td>A random identifier created by our authentication provider (Supabase) the first time the
+                                app runs. It is not linked to your name, email or phone number.</td>
+                        </tr>
+                        <tr>
+                            <td>Rotating Bluetooth token</td>
+                            <td>8 random bytes broadcast over Bluetooth, re-generated every 15 minutes. It is not your
+                                account ID and cannot be traced back to you by other users.</td>
+                        </tr>
+                        <tr>
+                            <td>Precise location (radar mode only)</td>
+                            <td>Latitude and longitude of your device, sent to our server while the 200 m radar is
+                                active. See section 04.</td>
+                        </tr>
+                        <tr>
+                            <td>Match and consent records</td>
+                            <td>Who pinged whom, both match scores, whether each side consented, timestamps and expiry.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Chat messages</td>
+                            <td>Text only, up to 500 characters per message, with a timestamp. No attachments.</td>
+                        </tr>
+                        <tr>
+                            <td>Block and report records</td>
+                            <td>The blocked anonymous ID, the reason you selected and the time.</td>
+                        </tr>
+                        <tr>
+                            <td>Push token</td>
+                            <td>A Firebase Cloud Messaging token for your device, used to tell you when someone is
+                                nearby. Only if you allow notifications.</td>
+                        </tr>
+                        <tr>
+                            <td>Advertising data</td>
+                            <td>Collected by Google AdMob when you choose to watch a rewarded ad. See section 11.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>We do not use our own analytics or crash-reporting SDKs. We do not read your device's clipboard, photo
+                library or other apps.</p>
+        </section>
+
+        <section id="s4">
+            <h2><span class="num">04</span>Location and Bluetooth</h2>
+            <p>Heart-beat has two ways of noticing people around you. You can use the app with Bluetooth only, or turn
+                on the wider radar.</p>
+
+            <h3>1) Bluetooth mode (about 50 m) — no coordinates at all</h3>
+            <p>Your phone broadcasts a rotating anonymous token over Bluetooth Low Energy and scans for other
+                Heart-beat devices. Distance is estimated from signal strength (RSSI) on your phone.</p>
+            <ul class="list">
+                <li>No latitude or longitude is created, sent or stored in this mode.</li>
+                <li>The Bluetooth scan permission is declared with <code>neverForLocation</code>, so the scan is not
+                    treated as location tracking.</li>
+                <li>Signal-strength values are not sent to our server.</li>
+            </ul>
+
+            <h3>2) Radar mode (about 200 m) — precise location, briefly</h3>
+            <p>If you turn the radar on and grant location permission, the app reads your device's latitude and
+                longitude and sends it to our server so it can calculate how far away other active users are.</p>
+            <ul class="list">
+                <li><strong>Purpose:</strong> distance calculation only. It is never shown to you or anyone else as a
+                    map or a point.</li>
+                <li><strong>Precision:</strong> we ask for precise location because approximate location is not accurate
+                    enough to tell 200 m from 2 km in a dense city.</li>
+                <li><strong>What others see:</strong> other users only ever see a match score and a rough distance
+                    range. They never receive your coordinates.</li>
+                <li><strong>How long it stays "live":</strong> your location stops counting as active 5 minutes after
+                    your last update.</li>
+                <li><strong>How long we keep it:</strong> location rows older than 24 hours are deleted automatically.
+                    In normal use a location is overwritten by your next update or removed within hours.</li>
+                <li><strong>Turning it off:</strong> switch the radar off in the app, or deny/revoke location permission
+                    in your device settings. The Bluetooth mode keeps working without location.</li>
+            </ul>
+            <div class="note">
+                <p>Location permission is optional. If you decline it, the app runs in Bluetooth mode only and the
+                    200 m radar stays unavailable. We never ask for background location.</p>
+            </div>
+            <div class="warn">
+                <p><strong>Please read:</strong> because radar mode involves location data, you can request deletion of
+                    that data at any time through "Delete my data and account" in the app, or by emailing us. Deletion
+                    removes your stored location immediately.</p>
+            </div>
+        </section>
+
+        <section id="s5">
+            <h2><span class="num">05</span>How we use information</h2>
+            <ol class="list">
+                <li><strong>To show you who is nearby</strong> — matching your tags against other users' tags and
+                    calculating distance. Legal basis: performance of our agreement with you, and your consent for
+                    location.</li>
+                <li><strong>To open a chat</strong> — only after both people tap "like". Legal basis: performance of our
+                    agreement with you.</li>
+                <li><strong>To keep people safe</strong> — enforcing blocks, reviewing reports, detecting abuse and
+                    under-18 use. Legal basis: our legitimate interests in safety and in complying with app store and
+                    child-safety rules.</li>
+                <li><strong>To send nearby notifications</strong> — only if you allowed notifications. Legal basis:
+                    consent, withdrawable at any time.</li>
+                <li><strong>To show rewarded ads</strong> — only when you tap the ad button. Legal basis: consent and
+                    our legitimate interest in funding a free service.</li>
+                <li><strong>To answer you</strong> — responding to support, deletion and legal requests. Legal basis:
+                    legal obligation and our legitimate interests.</li>
+            </ol>
+            <p>We do not sell your personal data, and we do not use it for advertising profiles of our own.</p>
+        </section>
+
+        <section id="s6">
+            <h2><span class="num">06</span>Retention and deletion</h2>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>How long we keep it</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Precise location (radar mode)</td>
+                            <td>Active for 5 minutes; deleted within 24 hours at the latest</td>
+                        </tr>
+                        <tr>
+                            <td>Chat messages</td>
+                            <td>24 hours from sending, then deleted automatically</td>
+                        </tr>
+                        <tr>
+                            <td>Open match records</td>
+                            <td>24 hours from the ping, then deleted automatically</td>
+                        </tr>
+                        <tr>
+                            <td>Declined or blocked match records</td>
+                            <td>7 days for moderation, then deleted automatically</td>
+                        </tr>
+                        <tr>
+                            <td>Block and report records</td>
+                            <td>Until you delete your data (or unblock the person)</td>
+                        </tr>
+                        <tr>
+                            <td>Profile tags and push token</td>
+                            <td>Until you use "Delete my data and account"</td>
+                        </tr>
+                        <tr>
+                            <td>Data on your device</td>
+                            <td>Deleted when you delete your data or uninstall the app</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3>Deleting everything</h3>
+            <p><strong>In the app:</strong> Settings → "Delete my data and account". This permanently deletes your
+                profile, stored location, matches, chats, blocks and reports, and the anonymous account itself. It takes
+                effect immediately and cannot be undone.</p>
+            <p><strong>By email:</strong> if you no longer have the app installed, write to <a class="mail"
+                    href="mailto:jbpark1121@gmail.com">jbpark1121@gmail.com</a> from any address and tell us what you
+                would like deleted. Because we hold no name or email, we may ask for the anonymous ID shown in the app
+                if you still have it; otherwise we will delete the installation's data on the basis of a good-faith
+                request and confirm within 72 hours (business days).</p>
+            <div class="note">
+                <p>Uninstalling the app deletes the data stored on your phone, but the anonymous profile on our server
+                    is not removed automatically. To remove it, use "Delete my data and account" before uninstalling, or
+                    email us.</p>
+            </div>
+        </section>
+
+        <section id="s7">
+            <h2><span class="num">07</span>Sharing and third parties</h2>
+            <p>We do not sell or rent personal data. We share it only with the service providers needed to run the app,
+                and only as much as they need:</p>
+            <ul class="list">
+                <li><strong>Supabase, Inc.</strong> — anonymous authentication, database, realtime chat delivery.</li>
+                <li><strong>Google LLC (AdMob)</strong> — rewarded advertising.</li>
+                <li><strong>Google LLC (Firebase Cloud Messaging)</strong> — push notifications.</li>
+            </ul>
+            <p>We may also disclose data if we are legally required to, if it is necessary to protect someone's safety,
+                or in connection with a report of child sexual abuse or exploitation (see section 12).</p>
+            <p>Other users never receive your name, contact details, photos, coordinates or account ID. They receive
+                only the tags you chose to share, a match score and a coarse distance.</p>
+        </section>
+
+        <section id="s8">
+            <h2><span class="num">08</span>International transfers</h2>
+            <p>Our providers are based outside Thailand and Singapore, so your data may be transferred to and processed
+                in the United States and other countries where they operate data centres.</p>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Recipient</th>
+                            <th>Country</th>
+                            <th>Data</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Supabase, Inc.</td>
+                            <td>United States</td>
+                            <td>Anonymous ID, profile tags, location rows, matches, chats, blocks</td>
+                            <td>Storage, authentication, chat delivery</td>
+                        </tr>
+                        <tr>
+                            <td>Google LLC (AdMob, FCM)</td>
+                            <td>United States</td>
+                            <td>Advertising ID, IP address, device and app information, push token</td>
+                            <td>Advertising and push notifications</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Transfers happen continuously over an encrypted connection while you use the app. We rely on the
+                providers' data processing terms and standard contractual clauses for these transfers. If you object to
+                the transfer, you can stop using the app and delete your data; in that case the matching and chat
+                features cannot be provided.</p>
+            <p>The physical location of the servers depends on the cloud region chosen for our project. If that region or
+                our providers change, we will update this policy.</p>
+        </section>
+
+        <section id="s9">
+            <h2><span class="num">09</span>Your rights</h2>
+            <p>Subject to the law of your country, you have the right to:</p>
+            <ul class="list">
+                <li><strong>Access</strong> the personal data we hold about you</li>
+                <li><strong>Correct</strong> inaccurate data — you can change all tags in the app at any time</li>
+                <li><strong>Delete</strong> your data — instantly in the app, or by email</li>
+                <li><strong>Restrict or object</strong> to processing — for example by denying location or notification
+                    permission</li>
+                <li><strong>Withdraw consent</strong> at any time, without affecting processing already carried out</li>
+                <li><strong>Portability</strong> — receive the data you provided in a structured, machine-readable
+                    format</li>
+                <li><strong>Complain</strong> to your data protection authority</li>
+            </ul>
+            <h3>How to exercise them</h3>
+            <p>Most rights can be exercised directly in the app: edit your tags in Settings, switch off the radar or
+                notifications, or use "Delete my data and account". For anything else, email <a class="mail"
+                    href="mailto:jbpark1121@gmail.com">jbpark1121@gmail.com</a>. We reply within 72 hours (business
+                days) and, where the law sets a deadline, within that deadline.</p>
+            <h3>Supervisory authorities</h3>
+            <ul class="list">
+                <li>Thailand — Personal Data Protection Committee (PDPC), <a class="mail"
+                        href="https://www.pdpc.or.th" target="_blank" rel="noopener">pdpc.or.th</a></li>
+                <li>Singapore — Personal Data Protection Commission (PDPC), <a class="mail"
+                        href="https://www.pdpc.gov.sg" target="_blank" rel="noopener">pdpc.gov.sg</a></li>
+            </ul>
+        </section>
+
+        <section id="s10">
+            <h2><span class="num">10</span>Security</h2>
+            <ul class="list">
+                <li>All traffic between the app and our servers is encrypted with HTTPS/TLS.</li>
+                <li>Database access is protected by row-level security, so a device can read only what it is entitled
+                    to; administrative keys are never included in the app.</li>
+                <li>We collect as little as possible: no names, no email, no photos, no contacts.</li>
+                <li>Location is stored only while it is useful and is deleted within 24 hours; chats and matches expire
+                    automatically.</li>
+                <li>Access to the backend is limited to the operator.</li>
+            </ul>
+            <p>No system is completely secure. If a breach affects your data, we will notify you and the relevant
+                authority as required by law.</p>
+        </section>
+
+        <section id="s11">
+            <h2><span class="num">11</span>Ads and device identifiers</h2>
+            <p>The app is free and funded by <strong>rewarded ads only</strong>. An ad appears only when you tap
+                "Watch an ad for a 50 m buff". There are no banner ads, no interstitials and no ads on the radar
+                screen.</p>
+            <p>Ads are served by Google AdMob, which may receive your advertising ID, IP address, device model and
+                operating system, language, and ad interaction data. Google may use this to personalise ads and to
+                prevent invalid traffic.</p>
+            <ul class="list">
+                <li>Android: Settings → Google → Ads → "Delete advertising ID" or "Opt out of Ads Personalisation"</li>
+                <li>Google's privacy policy: <a class="mail" href="https://policies.google.com/privacy" target="_blank"
+                        rel="noopener">policies.google.com/privacy</a></li>
+            </ul>
+            <p>We do not use cookies on this website for tracking, and the app does not use web cookies.</p>
+        </section>
+
+        <section id="s12">
+            <h2><span class="num">12</span>Age limit, child safety and CSAE</h2>
+            <div class="warn">
+                <p><strong>Heart-beat is strictly for adults aged 18 and over.</strong> We do not knowingly collect
+                    personal data from anyone under 18. If we learn that a user is under 18, we remove the account and
+                    its data immediately.</p>
+            </div>
+            <p>We apply a <strong>zero-tolerance standard against child sexual abuse and exploitation (CSAE)</strong> and
+                against any sexual content involving minors:</p>
+            <ul class="list">
+                <li>The app has no photo, video or file upload, so images cannot be shared through it.</li>
+                <li>Every chat has an in-app "Block and report" control with a dedicated "Suspected under 18" reason.
+                    A reported user disappears from the reporter's radar immediately and the chat closes.</li>
+                <li>We review reports of suspected minors or CSAE as a priority, remove the content and the account,
+                    and preserve the relevant records.</li>
+                <li>Where required or appropriate, we report CSAE to the competent authorities and to child-protection
+                    organisations, including the National Center for Missing &amp; Exploited Children (NCMEC) and local
+                    law enforcement in Thailand, Singapore or elsewhere.</li>
+                <li>We cooperate with lawful requests from law enforcement and child-safety bodies.</li>
+            </ul>
+            <p>To report a child-safety concern, use "Block and report" in the chat, or email <a class="mail"
+                    href="mailto:jbpark1121@gmail.com?subject=CHILD%20SAFETY">jbpark1121@gmail.com</a> with the subject
+                line "CHILD SAFETY". We treat these reports as urgent and respond within 24 hours.</p>
+            <p>We publish child-safety contact information in our Google Play listing and keep it current.</p>
+        </section>
+
+        <section id="s13">
+            <h2><span class="num">13</span>Changes to this policy</h2>
+            <p>We may update this policy when the app changes or the law requires it. We will post the new version here
+                with a new effective date and, for material changes, tell you in the app at least 7 days before they
+                take effect (30 days where the change significantly affects your rights).</p>
+            <p>If you do not agree with a change, you can stop using the app and delete your data. Continuing to use the
+                app after the effective date means you accept the updated policy.</p>
+        </section>
+
+        <section id="s14">
+            <h2><span class="num">14</span>Contact</h2>
+            <ul class="list">
+                <li>Operator and data protection contact: Park Jongbong</li>
+                <li>Email: <a class="mail" href="mailto:jbpark1121@gmail.com">jbpark1121@gmail.com</a></li>
+                <li>Child safety: same address, subject "CHILD SAFETY"</li>
+                <li>Response time: within 72 hours (business days); child-safety reports within 24 hours</li>
+            </ul>
+            <p><strong>Posted and effective: 7 December 2026.</strong></p>
+        </section>
+
+        <footer>
+            <div class="links">
+                <a href="./terms.html">Terms of Service</a>
+                <a href="mailto:jbpark1121@gmail.com">Contact us</a>
+            </div>
+            <div>Heart-beat · Privacy Policy v1.0 · Effective 7 December 2026</div>
+        </footer>
+    </div>
+</body>
+
+</html>

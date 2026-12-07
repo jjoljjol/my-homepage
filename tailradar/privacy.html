@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>개인정보처리방침 · 꼬리레이더(Tailradar)</title>
+    <meta name="description" content="꼬리레이더(Tailradar) 개인정보처리방침 — 위치 좌표를 수집하지 않는 50m BLE 반려견 산책 짝꿍 앱.">
+    <meta name="theme-color" content="#f3fbf7">
+    <style>
+        :root {
+            --base: #f3fbf7;
+            --card: #ffffff;
+            --ink: #14322a;
+            --ink-soft: #4a6b60;
+            --ink-faint: #7d9a90;
+            --mint: #10b981;
+            --mint-soft: #e1f7ec;
+            --line: #d9efe4;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            background: var(--base);
+            color: var(--ink);
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic",
+                "Noto Sans KR", "Helvetica Neue", Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.78;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        .wrap {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 20px 72px;
+        }
+
+        header.top {
+            padding: 44px 0 26px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .02em;
+            color: var(--mint);
+            background: var(--mint-soft);
+            border-radius: 999px;
+            padding: 6px 14px 6px 12px;
+        }
+
+        h1 {
+            margin: 18px 0 8px;
+            font-size: 27px;
+            line-height: 1.35;
+            letter-spacing: -0.01em;
+        }
+
+        .meta {
+            color: var(--ink-faint);
+            font-size: 13.5px;
+        }
+
+        .summary {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 20px 22px;
+            margin: 24px 0 34px;
+        }
+
+        .summary p {
+            margin: 0 0 10px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .summary ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .summary li {
+            position: relative;
+            padding-left: 22px;
+            margin: 6px 0;
+            font-size: 14.5px;
+            color: var(--ink-soft);
+        }
+
+        .summary li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--mint);
+            font-weight: 700;
+        }
+
+        nav.toc {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 18px 22px 20px;
+            margin-bottom: 40px;
+        }
+
+        nav.toc p {
+            margin: 0 0 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            color: var(--ink-faint);
+            text-transform: uppercase;
+        }
+
+        nav.toc ol {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 14px;
+            columns: 2;
+            column-gap: 18px;
+        }
+
+        nav.toc li {
+            margin: 3px 0;
+        }
+
+        nav.toc a {
+            color: var(--ink-soft);
+            text-decoration: none;
+        }
+
+        nav.toc a:hover {
+            color: var(--mint);
+        }
+
+        section {
+            margin: 0 0 38px;
+        }
+
+        h2 {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin: 0 0 12px;
+            font-size: 18.5px;
+            line-height: 1.45;
+            letter-spacing: -0.01em;
+        }
+
+        h2 .num {
+            flex: none;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--mint);
+            background: var(--mint-soft);
+            border-radius: 7px;
+            padding: 2px 8px;
+            transform: translateY(-2px);
+        }
+
+        h3 {
+            margin: 22px 0 8px;
+            font-size: 15px;
+            color: var(--ink);
+        }
+
+        p {
+            margin: 0 0 12px;
+            color: var(--ink-soft);
+            font-size: 15px;
+        }
+
+        ul.list,
+        ol.list {
+            margin: 0 0 14px;
+            padding-left: 20px;
+            color: var(--ink-soft);
+            font-size: 15px;
+        }
+
+        ul.list li,
+        ol.list li {
+            margin: 6px 0;
+        }
+
+        strong {
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .note {
+            background: var(--mint-soft);
+            border-left: 3px solid var(--mint);
+            border-radius: 0 12px 12px 0;
+            padding: 14px 18px;
+            margin: 16px 0;
+        }
+
+        .note p {
+            margin: 0;
+            color: #1b4a3c;
+            font-size: 14.5px;
+        }
+
+        .note p + p {
+            margin-top: 8px;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: var(--card);
+            margin-bottom: 16px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 480px;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            padding: 11px 14px;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid var(--line);
+            color: var(--ink-soft);
+        }
+
+        th {
+            background: #f8fdfa;
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        footer {
+            margin-top: 46px;
+            padding-top: 22px;
+            border-top: 1px solid var(--line);
+            color: var(--ink-faint);
+            font-size: 13.5px;
+        }
+
+        footer a {
+            color: var(--mint);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        a.mail {
+            color: var(--mint);
+            text-decoration: none;
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        @media (max-width: 520px) {
+            body {
+                font-size: 15.5px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            nav.toc ol {
+                columns: 1;
+            }
+
+            .wrap {
+                padding: 0 16px 56px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <header class="top">
+            <span class="brand">🐾 꼬리레이더 · Tailradar</span>
+            <h1>개인정보처리방침</h1>
+            <div class="meta">시행일 2026년 12월 7일 · 버전 1.0</div>
+        </header>
+
+        <div class="summary">
+            <p>꼬리레이더는 이렇게 개인정보를 다룹니다</p>
+            <ul>
+                <li><strong>위치 좌표(GPS)를 수집하지 않습니다.</strong> 블루투스 신호 세기만 기기 안에서 사용합니다.</li>
+                <li><strong>회원가입이 없습니다.</strong> 이름·이메일·전화번호를 받지 않습니다.</li>
+                <li><strong>사진을 받지 않습니다.</strong> 프로필도 채팅도 글자뿐입니다.</li>
+                <li>반려견 프로필은 기기에, 매칭에 필요한 익명 태그만 서버에 저장합니다.</li>
+                <li>채팅과 매칭 기록은 <strong>24시간 뒤 자동 삭제</strong>됩니다.</li>
+            </ul>
+        </div>
+
+        <nav class="toc" aria-label="목차">
+            <p>목차</p>
+            <ol>
+                <li><a href="#s1">총칙</a></li>
+                <li><a href="#s2">처리하는 개인정보 항목</a></li>
+                <li><a href="#s3">위치정보에 관한 고지</a></li>
+                <li><a href="#s4">개인정보의 처리 목적</a></li>
+                <li><a href="#s5">보유 기간 및 파기</a></li>
+                <li><a href="#s6">제3자 제공</a></li>
+                <li><a href="#s7">처리 위탁 및 국외 이전</a></li>
+                <li><a href="#s8">이용자의 권리와 행사 방법</a></li>
+                <li><a href="#s9">안전성 확보 조치</a></li>
+                <li><a href="#s10">광고 및 자동 수집 정보</a></li>
+                <li><a href="#s11">만 14세 미만 아동</a></li>
+                <li><a href="#s12">개인정보 보호책임자</a></li>
+                <li><a href="#s13">권익침해 구제 방법</a></li>
+                <li><a href="#s14">방침의 변경</a></li>
+            </ol>
+        </nav>
+
+        <section id="s1">
+            <h2><span class="num">01</span>총칙</h2>
+            <p>꼬리레이더(이하 “앱”)는 반려견과 함께 걷는 사람들이 반경 50m 안의 이웃 견주를 찾아 산책 짝을 맺을 수 있도록
+                만든 서비스입니다. 서비스 제공자(이하 “운영자”)는 「개인정보 보호법」 등 관련 법령을 지키며 이용자의
+                개인정보를 안전하게 처리하기 위해 이 개인정보처리방침(이하 “방침”)을 정하고 공개합니다.</p>
+            <p>이 방침은 앱과 앱이 제공하는 모든 기능에 적용됩니다. 앱은 별도의 웹사이트 회원가입 절차가 없으며, 이 방침은
+                앱을 설치한 때부터 적용됩니다.</p>
+        </section>
+
+        <section id="s2">
+            <h2><span class="num">02</span>처리하는 개인정보 항목</h2>
+            <p>앱은 서비스 제공에 필요한 최소한의 정보만 처리합니다. 이름, 주민등록번호, 이메일 주소, 전화번호, 주소,
+                사진, 주소록, 통화·문자 기록은 <strong>수집하지 않습니다.</strong></p>
+
+            <h3>1) 기기 안에만 저장되는 정보</h3>
+            <p>아래 정보는 이용자의 휴대폰 저장 공간(앱 전용 영역)에만 남고 서버로 전송되지 않습니다.</p>
+            <ul class="list">
+                <li>반려견 프로필과 원하는 산책 짝 조건, 매칭 기준 점수</li>
+                <li>보유 중인 산책 티켓(부스트·회피) 수량</li>
+                <li>오늘 걸음 수, 걸음 수 기준값, 만 보 보상 수령 여부</li>
+                <li>하루 광고 시청 횟수, 설정 값, 최초 설정(온보딩) 완료 여부</li>
+            </ul>
+
+            <h3>2) 서버에 저장되는 정보</h3>
+            <p>앱은 회원가입 없이 동작하기 위해, 설치 직후 서버(Supabase)에서 <strong>익명 인증</strong>을 수행하고 임의로
+                생성된 익명 사용자 ID를 부여받습니다. 이 ID에는 이름·이메일·전화번호가 연결되지 않으며, 이용자를 개인적으로
+                식별하는 데 쓰이지 않습니다.</p>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>구분</th>
+                            <th>항목</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>식별자</td>
+                            <td>익명 사용자 ID(임의 생성 UUID), 20분마다 새로 발급되는 6바이트 블루투스 회전 토큰</td>
+                        </tr>
+                        <tr>
+                            <td>반려견 프로필</td>
+                            <td>체급, 성별·중성화 여부, 사회성, 에너지 수준, 예방접종 여부, 현재 산책 상태.<br>
+                                (선택 입력) 나이대, 산책 스타일, 1회 산책 시간, 놀이 스타일, 주의 사항, 리드줄 사용,
+                                주 산책 시간대, 보호자 성향, 선호 산책 코스</td>
+                        </tr>
+                        <tr>
+                            <td>희망 조건</td>
+                            <td>원하는 상대 반려견의 위 항목, 매칭 기준 점수</td>
+                        </tr>
+                        <tr>
+                            <td>매칭 기록</td>
+                            <td>상호 호감 표시, 동의 여부, 매칭 점수, 생성·만료 시각</td>
+                        </tr>
+                        <tr>
+                            <td>채팅</td>
+                            <td>글자 메시지(1건당 500자 이내), 전송 시각 — 사진·동영상·파일·음성은 보낼 수 없습니다</td>
+                        </tr>
+                        <tr>
+                            <td>신고·차단</td>
+                            <td>차단한 상대의 익명 ID, 신고 사유(불쾌한 대화 / 광고·홍보 / 반려견 학대 의심 / 기타), 처리 시각</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>3) 제3자 서비스(SDK)를 통해 처리되는 정보</h3>
+            <ul class="list">
+                <li><strong>Google Mobile Ads(AdMob)</strong> — 보상형 광고를 보여 줄 때 광고 ID, IP 주소, 기기 정보
+                    (모델·운영체제·언어), 광고 노출·클릭 기록이 Google에 전송될 수 있습니다.</li>
+                <li><strong>Firebase Cloud Messaging</strong> — 근처에 산책 짝이 나타났을 때 알림을 보내기 위해 푸시
+                    토큰과 기기·앱 정보가 사용됩니다. 알림 권한을 허용하지 않으면 푸시 토큰은 사용되지 않습니다.</li>
+                <li><strong>Supabase</strong> — 익명 인증, 데이터베이스, 채팅 전송을 담당합니다.</li>
+            </ul>
+            <p>앱은 위 서비스 외에 자체 분석 도구나 오류 수집 도구를 사용하지 않습니다.</p>
+
+            <h3>4) 수집하지 않는 정보</h3>
+            <ul class="list">
+                <li>위치 좌표(GPS, Wi-Fi, 기지국 기반 위치) — 수집·저장·전송하지 않습니다</li>
+                <li>이름, 이메일, 전화번호, 주소, 생년월일</li>
+                <li>사진, 동영상, 음성, 파일</li>
+                <li>주소록, 통화 기록, 문자 메시지</li>
+                <li>결제 정보 — 앱은 유료 결제를 받지 않습니다</li>
+            </ul>
+        </section>
+
+        <section id="s3">
+            <h2><span class="num">03</span>위치정보에 관한 고지</h2>
+            <p>앱은 <strong>이용자의 위치 좌표를 수집하지 않습니다.</strong> 위도·경도 같은 좌표를 만들지도, 저장하지도,
+                서버로 보내지도 않습니다. 운영하는 데이터베이스에도 좌표를 담는 칸이 없습니다.</p>
+            <p>산책 짝이 반경 50m 안에 있는지는 다음 방식으로만 판단합니다.</p>
+            <ul class="list">
+                <li>휴대폰이 블루투스 저전력(BLE) 신호에 담아 보내는 <strong>익명 회전 토큰</strong>(20분마다 새로 발급,
+                    서버에서 30분간만 유효)</li>
+                <li>그 신호의 <strong>세기(RSSI)</strong> — 거리 추정은 오직 기기 안에서만 하고, 50m를 넘으면 표시하지
+                    않습니다</li>
+                <li>신호 세기 값 자체도 서버로 전송하지 않습니다</li>
+            </ul>
+            <div class="note">
+                <p>안드로이드 12 이상에서 블루투스 권한을 요청할 때 <strong>“위치정보 접근” 권한은 요청하지
+                        않습니다</strong>(<code>neverForLocation</code> 선언). 앱의 권한 목록에 위치 권한이 없는 이유입니다.
+                </p>
+                <p>따라서 앱은 지도에 현재 위치를 표시하지 않으며, 동네 이름이나 주소를 저장하지도 않습니다.</p>
+            </div>
+            <p>만 보 걸음 수는 휴대폰의 걸음 센서(활동 인식)로 세며, 이 값도 기기 밖으로 나가지 않습니다.</p>
+        </section>
+
+        <section id="s4">
+            <h2><span class="num">04</span>개인정보의 처리 목적</h2>
+            <ol class="list">
+                <li><strong>산책 짝 매칭</strong> — 반경 50m 안의 상대를 찾아 매칭 적합도를 기기 안에서 계산하고
+                    보여 주기 위해</li>
+                <li><strong>상호 동의와 채팅</strong> — 양쪽이 모두 동의한 상대와만 24시간 동안 글자 대화를 열기 위해</li>
+                <li><strong>안전 관리</strong> — 신고·차단한 상대가 다시 나타나지 않도록 하기 위해</li>
+                <li><strong>보상형 광고와 푸시 알림</strong> — 산책 티켓을 주는 광고를 제공하고, 근처에 상대가 나타났을
+                    때 알리기 위해</li>
+                <li><strong>서비스 운영과 문의 대응</strong> — 오류 확인과 이용 문의에 답하기 위해</li>
+            </ol>
+            <p>위 목적 이외의 용도로 개인정보를 이용하지 않으며, 목적이 바뀌는 경우에는 필요한 동의를 다시 받습니다.</p>
+        </section>
+
+        <section id="s5">
+            <h2><span class="num">05</span>보유 기간 및 파기</h2>
+            <p>앱은 목적을 달성하면 지체 없이 정보를 파기합니다. 항목별 보유 기간은 다음과 같습니다.</p>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>항목</th>
+                            <th>보유 기간</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>채팅 메시지</td>
+                            <td>전송 후 24시간 (이후 자동 삭제)</td>
+                        </tr>
+                        <tr>
+                            <td>매칭 기록(호감·동의)</td>
+                            <td>생성 후 24시간 (이후 자동 삭제)</td>
+                        </tr>
+                        <tr>
+                            <td>블루투스 회전 토큰</td>
+                            <td>20분마다 교체, 마지막 활동 후 30분이 지나면 서버에서 자동 삭제</td>
+                        </tr>
+                        <tr>
+                            <td>반려견 프로필·희망 조건</td>
+                            <td>이용자가 앱에서 “내 데이터 영구 삭제”를 실행할 때까지</td>
+                        </tr>
+                        <tr>
+                            <td>신고·차단 기록</td>
+                            <td>이용자가 “내 데이터 영구 삭제”를 실행할 때까지</td>
+                        </tr>
+                        <tr>
+                            <td>기기에 저장된 정보</td>
+                            <td>앱을 삭제하면 함께 삭제</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><strong>파기 방법</strong> — 서버에 저장된 정보는 해당 기록을 데이터베이스에서 삭제하는 방법으로 파기하며,
+                기기에 저장된 정보는 앱을 삭제하면 함께 사라집니다. 전자적 파일 형태로 저장된 정보는 복구할 수 없는 방법으로
+                삭제합니다.</p>
+            <div class="note">
+                <p>앱을 삭제하면 기기 안의 정보는 즉시 사라지지만, 서버에 남아 있는 익명 프로필은 자동으로 지워지지
+                    않습니다. 서버 정보까지 지우고 싶으시면 <strong>앱을 삭제하기 전에 설정(⚙) &gt; “내 데이터 영구
+                        삭제”</strong>를 실행해 주세요. 이미 앱을 삭제하셨다면 아래 문의처로 알려 주시면 확인 후
+                    삭제해 드립니다.</p>
+                <p>“내 데이터 영구 삭제”를 실행하면 반려견 프로필, 매칭 기록, 채팅, 신고·차단 기록이 서버와 기기에서
+                    즉시 삭제되며 되돌릴 수 없습니다.</p>
+            </div>
+        </section>
+
+        <section id="s6">
+            <h2><span class="num">06</span>제3자 제공</h2>
+            <p>운영자는 이용자의 개인정보를 제3자에게 판매하거나 제공하지 않습니다. 다만 다음의 경우는 예외로 합니다.</p>
+            <ul class="list">
+                <li>이용자가 사전에 동의한 경우</li>
+                <li>법령에 따라 수사기관 등이 적법한 절차로 요청한 경우</li>
+            </ul>
+            <p>앱 안에서 다른 이용자에게 보이는 것은 반려견의 익명 태그(체급·사회성·에너지 등)와 매칭 적합도뿐이며,
+                이름·연락처·사진은 상대에게도 표시되지 않습니다.</p>
+        </section>
+
+        <section id="s7">
+            <h2><span class="num">07</span>처리 위탁 및 국외 이전</h2>
+            <p>운영자는 안정적인 서비스 제공을 위해 아래와 같이 개인정보 처리 업무를 위탁하고 있습니다. 해당 사업자는
+                국외에 본사를 둔 클라우드 사업자이며, 정보가 국외로 이전될 수 있습니다.</p>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>이전받는 자</th>
+                            <th>이전 국가</th>
+                            <th>이전 항목</th>
+                            <th>이용 목적</th>
+                            <th>보유 기간</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Supabase, Inc.</td>
+                            <td>미국</td>
+                            <td>익명 사용자 ID, 반려견 프로필 태그, 매칭·채팅 기록, 신고·차단 기록</td>
+                            <td>데이터베이스 저장·인증·채팅 전송</td>
+                            <td>본 방침의 보유 기간과 동일</td>
+                        </tr>
+                        <tr>
+                            <td>Google LLC (AdMob)</td>
+                            <td>미국</td>
+                            <td>광고 ID, IP 주소, 기기·앱 정보, 광고 노출·클릭 기록</td>
+                            <td>보상형 광고 게재 및 부정 노출 방지</td>
+                            <td>Google 개인정보처리방침에 따름</td>
+                        </tr>
+                        <tr>
+                            <td>Google LLC (Firebase Cloud Messaging)</td>
+                            <td>미국</td>
+                            <td>푸시 토큰, 기기·앱 정보</td>
+                            <td>근처 산책 짝 알림 전송</td>
+                            <td>알림 수신 동의 철회 또는 앱 삭제 시까지</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><strong>이전 일시와 방법</strong> — 앱이 서비스를 이용하는 동안 정보통신망을 통해 수시로 전송됩니다.</p>
+            <p><strong>이전을 거부하는 방법</strong> — 앱 설정(⚙)의 “내 데이터 영구 삭제”를 실행하거나, 알림 권한을
+                끄거나, 앱을 삭제하면 됩니다. 다만 국외 이전을 거부하면 매칭·채팅 등 서비스의 핵심 기능을 이용할 수
+                없습니다. 자세한 내용은 아래 문의처로 요청하실 수 있습니다.</p>
+            <p>데이터가 실제로 저장되는 서버의 물리적 위치는 위 사업자의 클라우드 리전 정책에 따르며, 리전이 바뀌거나 위탁
+                내용이 달라지면 이 방침을 통해 알려 드립니다.</p>
+        </section>
+
+        <section id="s8">
+            <h2><span class="num">08</span>이용자의 권리와 행사 방법</h2>
+            <p>이용자는 언제든지 자신의 개인정보에 대해 열람, 정정, 삭제, 처리 정지를 요구할 수 있습니다.</p>
+            <ul class="list">
+                <li><strong>삭제</strong> — 앱 설정(⚙) &gt; “내 데이터 영구 삭제”로 서버와 기기의 정보를 즉시 삭제할 수
+                    있습니다.</li>
+                <li><strong>열람·정정</strong> — 반려견 프로필과 원하는 조건은 앱 안에서 언제든 다시 설정할 수 있으며,
+                    설정을 저장하면 서버의 정보도 함께 바뀝니다.</li>
+                <li><strong>처리 정지</strong> — 알림 권한을 끄거나 앱을 삭제하면 수집·이용이 중단됩니다. 서버 정보의
+                    삭제는 위 삭제 기능이나 문의처를 통해 요청할 수 있습니다.</li>
+            </ul>
+            <p>앱은 회원 계정을 두지 않으므로, 권리 행사는 앱 안의 기능 또는 아래 문의처를 통해 이루어집니다. 문의처로
+                요청하시는 경우 본인 확인을 위해 앱에 표시되는 정보(익명 ID 등)를 함께 알려 주시면 빠르게 처리할 수
+                있습니다.</p>
+        </section>
+
+        <section id="s9">
+            <h2><span class="num">09</span>안전성 확보 조치</h2>
+            <ul class="list">
+                <li>앱과 서버 사이의 모든 통신을 암호화(HTTPS/TLS)합니다.</li>
+                <li>서버는 행 수준 보안(RLS) 정책으로 본인 데이터에만 접근하도록 제한하며, 앱에는 관리자용 비밀 키를 넣지
+                    않고 공개용 키만 사용합니다.</li>
+                <li>수집 항목을 서비스에 필요한 최소한으로 정하고, 좌표·사진·연락처처럼 위험이 큰 정보는 아예 수집하지
+                    않습니다.</li>
+                <li>채팅과 매칭 기록에 24시간 만료를 두어 보관 범위를 줄입니다.</li>
+                <li>개인정보 취급 인원을 최소화하고, 문의 대응 과정에서 알게 된 정보를 목적 외로 이용하지 않습니다.</li>
+            </ul>
+        </section>
+
+        <section id="s10">
+            <h2><span class="num">10</span>광고 및 자동 수집 정보</h2>
+            <p>앱은 운영 비용을 충당하기 위해 <strong>보상형 광고만</strong> 사용합니다. 광고는 이용자가 설정(⚙)에서
+                “광고 보고 산책 티켓 1장 받기”를 직접 누를 때만 표시되며, 하루 최대 5회로 제한됩니다. 전면 광고와 배너
+                광고는 사용하지 않습니다.</p>
+            <p>광고는 Google AdMob을 통해 제공되며, 이 과정에서 광고 ID와 기기 정보가 Google에 전달됩니다. 맞춤형 광고
+                여부는 휴대폰 설정에서 관리할 수 있습니다.</p>
+            <ul class="list">
+                <li>안드로이드: 설정 &gt; Google &gt; 광고 → “광고 ID 삭제” 또는 “맞춤 광고 선택 해제”</li>
+                <li>Google의 개인정보 처리에 관한 자세한 내용: <a class="mail"
+                        href="https://policies.google.com/privacy" target="_blank"
+                        rel="noopener">policies.google.com/privacy</a></li>
+            </ul>
+            <p>앱은 쿠키를 사용하지 않으며, 웹 브라우저 방문 기록을 수집하지 않습니다.</p>
+        </section>
+
+        <section id="s11">
+            <h2><span class="num">11</span>만 14세 미만 아동</h2>
+            <p>앱은 만 14세 이상 이용자를 대상으로 합니다. 만 14세 미만 아동의 개인정보는 수집하지 않으며, 아동이 앱을
+                이용하는 사실을 확인한 경우 해당 정보를 지체 없이 삭제합니다.</p>
+        </section>
+
+        <section id="s12">
+            <h2><span class="num">12</span>개인정보 보호책임자 및 문의</h2>
+            <p>개인정보 처리와 관련한 문의, 열람·삭제 요청, 불만 처리는 아래로 연락해 주세요.</p>
+            <ul class="list">
+                <li>개인정보 보호책임자: 박종봉</li>
+                <li>이메일: <a class="mail" href="mailto:jbpark1121@gmail.com">jbpark1121@gmail.com</a></li>
+                <li>대응 시간: 접수 후 72시간 이내 (영업일 기준)</li>
+            </ul>
+        </section>
+
+        <section id="s13">
+            <h2><span class="num">13</span>권익침해 구제 방법</h2>
+            <p>개인정보 침해에 대한 상담이나 구제를 원하시면 아래 기관에 문의하실 수 있습니다.</p>
+            <ul class="list">
+                <li>개인정보침해 신고센터 — 국번 없이 118, privacy.kisa.or.kr</li>
+                <li>개인정보 분쟁조정위원회 — 1833-6972, www.kopico.go.kr</li>
+                <li>대검찰청 — 국번 없이 1301, www.spo.go.kr</li>
+                <li>경찰청 — 국번 없이 182, ecrm.cyber.go.kr</li>
+            </ul>
+        </section>
+
+        <section id="s14">
+            <h2><span class="num">14</span>방침의 변경</h2>
+            <p>이 방침의 내용이 추가·삭제·수정되는 경우에는 시행 7일 전부터 앱 또는 이 페이지를 통해 알려 드립니다. 다만
+                이용자의 권리에 중대한 변경이 있는 경우에는 30일 전에 알려 드립니다.</p>
+            <p>이전 버전의 방침은 아래 문의처로 요청하시면 확인하실 수 있습니다.</p>
+            <p><strong>공고일 2026년 12월 7일 · 시행일 2026년 12월 7일</strong></p>
+        </section>
+
+        <footer>
+            <div class="links">
+                <a href="./terms.html">이용약관</a>
+                <a href="mailto:jbpark1121@gmail.com">문의하기</a>
+            </div>
+            <div>꼬리레이더(Tailradar) · 개인정보처리방침 v1.0 · 2026년 12월 7일 시행</div>
+        </footer>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이용약관 · 꼬리레이더(Tailradar)</title>
+    <meta name="description" content="꼬리레이더(Tailradar) 이용약관 — 무가입·Zero-GPS 50m 반려견 산책 짝꿍 앱.">
+    <meta name="theme-color" content="#f3fbf7">
+    <style>
+        :root {
+            --base: #f3fbf7;
+            --card: #ffffff;
+            --ink: #14322a;
+            --ink-soft: #4a6b60;
+            --ink-faint: #7d9a90;
+            --mint: #10b981;
+            --mint-soft: #e1f7ec;
+            --line: #d9efe4;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            background: var(--base);
+            color: var(--ink);
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic",
+                "Noto Sans KR", "Helvetica Neue", Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.78;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        .wrap {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 20px 72px;
+        }
+
+        header.top {
+            padding: 44px 0 26px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .02em;
+            color: var(--mint);
+            background: var(--mint-soft);
+            border-radius: 999px;
+            padding: 6px 14px 6px 12px;
+        }
+
+        h1 {
+            margin: 18px 0 8px;
+            font-size: 27px;
+            line-height: 1.35;
+            letter-spacing: -0.01em;
+        }
+
+        .meta {
+            color: var(--ink-faint);
+            font-size: 13.5px;
+        }
+
+        .summary {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 20px 22px;
+            margin: 24px 0 34px;
+        }
+
+        .summary p {
+            margin: 0 0 10px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .summary ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .summary li {
+            position: relative;
+            padding-left: 22px;
+            margin: 6px 0;
+            font-size: 14.5px;
+            color: var(--ink-soft);
+        }
+
+        .summary li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--mint);
+            font-weight: 700;
+        }
+
+        nav.toc {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 18px 22px 20px;
+            margin-bottom: 40px;
+        }
+
+        nav.toc p {
+            margin: 0 0 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            color: var(--ink-faint);
+            text-transform: uppercase;
+        }
+
+        nav.toc ol {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 14px;
+            columns: 2;
+            column-gap: 18px;
+        }
+
+        nav.toc li {
+            margin: 3px 0;
+        }
+
+        nav.toc a {
+            color: var(--ink-soft);
+            text-decoration: none;
+        }
+
+        nav.toc a:hover {
+            color: var(--mint);
+        }
+
+        section {
+            margin: 0 0 38px;
+        }
+
+        h2 {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin: 0 0 12px;
+            font-size: 18.5px;
+            line-height: 1.45;
+            letter-spacing: -0.01em;
+        }
+
+        h2 .num {
+            flex: none;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--mint);
+            background: var(--mint-soft);
+            border-radius: 7px;
+            padding: 2px 8px;
+            transform: translateY(-2px);
+        }
+
+        h3 {
+            margin: 22px 0 8px;
+            font-size: 15px;
+            color: var(--ink);
+        }
+
+        p {
+            margin: 0 0 12px;
+            color: var(--ink-soft);
+            font-size: 15px;
+        }
+
+        ul.list,
+        ol.list {
+            margin: 0 0 14px;
+            padding-left: 20px;
+            color: var(--ink-soft);
+            font-size: 15px;
+        }
+
+        ul.list li,
+        ol.list li {
+            margin: 6px 0;
+        }
+
+        strong {
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .note {
+            background: var(--mint-soft);
+            border-left: 3px solid var(--mint);
+            border-radius: 0 12px 12px 0;
+            padding: 14px 18px;
+            margin: 16px 0;
+        }
+
+        .note p {
+            margin: 0;
+            color: #1b4a3c;
+            font-size: 14.5px;
+        }
+
+        .note p + p {
+            margin-top: 8px;
+        }
+
+        footer {
+            margin-top: 46px;
+            padding-top: 22px;
+            border-top: 1px solid var(--line);
+            color: var(--ink-faint);
+            font-size: 13.5px;
+        }
+
+        footer a {
+            color: var(--mint);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        a.mail {
+            color: var(--mint);
+            text-decoration: none;
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        @media (max-width: 520px) {
+            body {
+                font-size: 15.5px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            nav.toc ol {
+                columns: 1;
+            }
+
+            .wrap {
+                padding: 0 16px 56px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <header class="top">
+            <span class="brand">🐾 꼬리레이더 · Tailradar</span>
+            <h1>이용약관</h1>
+            <div class="meta">시행일 2026년 12월 7일 · 버전 1.0</div>
+        </header>
+
+        <div class="summary">
+            <p>꼬리레이더를 쓰실 때 알아 두실 점</p>
+            <ul>
+                <li>가입 없이 무료로 쓰는 앱입니다. 위치 좌표는 수집하지 않습니다.</li>
+                <li>매칭은 반경 50m 안에서만, 양쪽이 모두 동의해야 채팅이 열립니다.</li>
+                <li>채팅은 글자만 가능하고 24시간 뒤 자동으로 사라집니다.</li>
+                <li>산책 중 안전과 반려견 관리의 책임은 보호자에게 있습니다.</li>
+            </ul>
+        </div>
+
+        <nav class="toc" aria-label="목차">
+            <p>목차</p>
+            <ol>
+                <li><a href="#s1">목적</a></li>
+                <li><a href="#s2">정의</a></li>
+                <li><a href="#s3">약관의 효력과 변경</a></li>
+                <li><a href="#s4">서비스의 내용</a></li>
+                <li><a href="#s5">이용자의 의무</a></li>
+                <li><a href="#s6">반려견 안전과 오프라인 만남</a></li>
+                <li><a href="#s7">채팅·신고·차단</a></li>
+                <li><a href="#s8">광고와 산책 티켓</a></li>
+                <li><a href="#s9">서비스의 변경·중단</a></li>
+                <li><a href="#s10">지식재산권</a></li>
+                <li><a href="#s11">책임의 제한</a></li>
+                <li><a href="#s12">데이터 삭제와 이용 종료</a></li>
+                <li><a href="#s13">준거법과 분쟁 해결</a></li>
+                <li><a href="#s14">문의처</a></li>
+            </ol>
+        </nav>
+
+        <section id="s1">
+            <h2><span class="num">01</span>목적</h2>
+            <p>이 약관은 꼬리레이더(이하 “앱”)를 제공하는 운영자와 앱을 이용하는 사람(이하 “이용자”) 사이의 권리·의무와
+                책임 사항, 서비스 이용 조건을 정하는 것을 목적으로 합니다.</p>
+        </section>
+
+        <section id="s2">
+            <h2><span class="num">02</span>정의</h2>
+            <ol class="list">
+                <li><strong>서비스</strong> — 앱이 제공하는 반려견 산책 짝 찾기, 매칭, 24시간 글자 채팅, 산책 티켓 등
+                    일체의 기능을 말합니다.</li>
+                <li><strong>이용자</strong> — 앱을 설치하고 이용하는 사람을 말합니다. 앱은 회원가입 절차가 없으므로 앱을
+                    설치한 때부터 이용자가 됩니다.</li>
+                <li><strong>익명 ID</strong> — 회원가입 없이 서비스를 쓰기 위해 앱이 자동으로 부여하는 임의의 식별자로,
+                    이름·연락처와 연결되지 않습니다.</li>
+                <li><strong>매칭</strong> — 반경 50m 안에서 서로의 블루투스 신호를 인식하고, 양쪽이 모두 동의했을 때
+                    성립하는 산책 짝 연결을 말합니다.</li>
+                <li><strong>산책 티켓</strong> — 부스트·회피 기능에 쓰는 앱 안의 재화로, 결제로 사고팔 수 없습니다.</li>
+            </ol>
+        </section>
+
+        <section id="s3">
+            <h2><span class="num">03</span>약관의 효력과 변경</h2>
+            <p>이 약관은 앱 화면 또는 이 페이지에 게시함으로써 효력이 발생합니다. 운영자는 관련 법령을 위반하지 않는 범위에서
+                약관을 변경할 수 있으며, 변경 시 시행 7일 전(이용자에게 불리하거나 중대한 변경은 30일 전)에 앱 또는 이
+                페이지를 통해 알립니다.</p>
+            <p>변경된 약관의 시행일 이후에도 앱을 계속 이용하면 변경된 약관에 동의한 것으로 봅니다. 동의하지 않는 경우 앱
+                이용을 중단하고 앱을 삭제할 수 있습니다.</p>
+        </section>
+
+        <section id="s4">
+            <h2><span class="num">04</span>서비스의 내용</h2>
+            <ol class="list">
+                <li><strong>50m 산책 짝 레이더</strong> — 블루투스 저전력(BLE) 신호로 반경 50m 안의 이웃 견주를 찾아
+                    보여 줍니다. 위치 좌표는 수집하지 않으며, 거리와 적합도는 기기 안에서 계산합니다.</li>
+                <li><strong>매칭</strong> — 체급, 성별·중성화, 사회성, 에너지, 예방접종, 산책 상태 등 입력한 조건을
+                    바탕으로 적합도를 계산합니다. 상대가 공개하지 않은 항목은 계산에서 제외하며, 안전을 위해 일정한 경우
+                    점수에 상한을 둡니다.</li>
+                <li><strong>24시간 글자 채팅</strong> — 양쪽이 모두 동의한 상대와만 열리며, 글자만 보낼 수 있고 24시간
+                    뒤 자동으로 삭제됩니다.</li>
+                <li><strong>산책 티켓</strong> — 만 보 걷기 달성 또는 보상형 광고 시청으로 받아 부스트·회피 기능에
+                    사용합니다.</li>
+                <li><strong>근처 알림</strong> — 알림에 동의한 경우, 근처에 산책 짝 후보가 나타났을 때 푸시 알림을
+                    보냅니다.</li>
+                <li><strong>데이터 삭제</strong> — 앱 안에서 언제든지 서버와 기기의 정보를 영구 삭제할 수 있습니다.</li>
+            </ol>
+            <div class="note">
+                <p>서버에 연결되지 않아도 앱은 기기 안의 데이터만으로 기본 기능이 동작합니다. 이 경우 매칭과 채팅은
+                    이용할 수 없습니다.</p>
+            </div>
+            <p>서비스는 무료로 제공되며, 운영자는 별도의 유료 결제를 받지 않습니다.</p>
+        </section>
+
+        <section id="s5">
+            <h2><span class="num">05</span>이용자의 의무</h2>
+            <p>이용자는 다음 행위를 해서는 안 됩니다.</p>
+            <ol class="list">
+                <li>허위 정보를 입력하거나 타인의 정보를 도용하는 행위</li>
+                <li>광고·홍보·판매·모집을 목적으로 채팅을 이용하는 행위</li>
+                <li>욕설, 협박, 성적 표현, 차별·비하 등 상대에게 불쾌감을 주는 행위</li>
+                <li>반려견을 학대하거나 유기하는 행위, 또는 그에 준하는 내용을 유포하는 행위</li>
+                <li>사기, 금전 요구, 만남을 빌미로 한 부당한 요구</li>
+                <li>앱을 역설계·변조하거나, 자동화 수단으로 접속·수집하는 행위</li>
+                <li>관련 법령(동물보호법, 개인정보 보호법 등)을 위반하는 행위</li>
+            </ol>
+            <p>이용자가 이 조항을 위반하면 운영자는 사전 통지 없이 채팅 제한, 차단, 서비스 이용 제한 등의 조치를 할 수
+                있습니다.</p>
+        </section>
+
+        <section id="s6">
+            <h2><span class="num">06</span>반려견 안전과 오프라인 만남</h2>
+            <div class="note">
+                <p>앱은 산책 짝을 <strong>소개</strong>할 뿐, 상대가 어떤 사람인지 확인하거나 보증하지 않습니다. 매칭
+                    적합도는 입력된 항목으로 계산한 <strong>참고 값</strong>이며, 반려견의 실제 성향이나 안전을
+                    보장하지 않습니다.</p>
+            </div>
+            <ol class="list">
+                <li>산책과 만남은 이용자의 판단과 책임으로 이루어집니다. 첫 만남은 사람이 많은 공개된 장소에서 짧게 하는
+                    것을 권장합니다.</li>
+                <li>반려견의 목줄 착용, 입마개 착용, 예방접종, 배설물 처리 등 관련 법령상 보호자의 의무는 이용자에게
+                    있습니다.</li>
+                <li>상대 반려견과의 충돌, 부상, 질병 전염, 분실 등 오프라인에서 발생한 사고의 책임은 해당 당사자에게
+                    있으며, 운영자는 이를 중재하거나 보상할 의무를 지지 않습니다.</li>
+                <li>불편하거나 위험하다고 느껴지면 채팅방의 신고·차단 기능을 사용해 주세요. 차단한 상대는 다시 표시되지
+                    않습니다.</li>
+            </ol>
+        </section>
+
+        <section id="s7">
+            <h2><span class="num">07</span>채팅·신고·차단</h2>
+            <ol class="list">
+                <li>채팅은 양쪽이 모두 동의한 경우에만 열리며, 사진·동영상·파일·음성은 보낼 수 없습니다(글자만
+                    가능, 1건 500자 이내).</li>
+                <li>채팅과 매칭 기록은 24시간이 지나면 자동으로 삭제되며, 이용자가 복구할 수 없습니다.</li>
+                <li>이용자는 상대를 신고하고 즉시 차단할 수 있습니다. 신고 사유는 불쾌한 대화, 광고·홍보, 반려견 학대
+                    의심, 기타 중에서 선택합니다.</li>
+                <li>운영자는 신고 내용을 확인하고 필요한 조치를 할 수 있으며, 반복 위반은 기기 단위 이용 제한으로 이어질
+                    수 있습니다.</li>
+                <li>채팅에서 알게 된 상대의 정보를 당사자의 동의 없이 외부에 공개하거나 다른 목적으로 이용해서는 안
+                    됩니다.</li>
+            </ol>
+        </section>
+
+        <section id="s8">
+            <h2><span class="num">08</span>광고와 산책 티켓</h2>
+            <ol class="list">
+                <li>앱은 보상형 광고만 사용하며, 이용자가 직접 눌렀을 때만 광고가 표시됩니다(하루 최대 5회). 전면·배너
+                    광고는 사용하지 않습니다.</li>
+                <li>산책 티켓은 결제 수단으로 사고팔 수 없으며, 현금으로 환급되지 않고 다른 사람에게 양도할 수 없습니다.
+                </li>
+                <li>산책 티켓은 앱 안에서만 쓰이며, 서비스가 종료되거나 기기를 변경하면 사라질 수 있습니다.</li>
+                <li>광고 시청을 자동화하거나 부정한 방법으로 티켓을 얻는 경우, 티켓 회수와 이용 제한 조치를 할 수
+                    있습니다.</li>
+            </ol>
+        </section>
+
+        <section id="s9">
+            <h2><span class="num">09</span>서비스의 변경·중단</h2>
+            <ol class="list">
+                <li>운영자는 서비스의 내용을 개선하거나 일부 기능을 변경·추가할 수 있습니다.</li>
+                <li>다음의 경우 서비스 제공이 일시적으로 중단될 수 있습니다. 서버 점검, 통신 장애, 서비스 제공 사업자의
+                    장애, 천재지변, 그 밖에 운영자가 통제할 수 없는 사유.</li>
+                <li>서비스를 종료하는 경우에는 30일 전에 앱 또는 이 페이지를 통해 알리고, 이용자가 데이터를 삭제할 수
+                    있도록 안내합니다.</li>
+                <li>앱은 무료 서비스이며, 운영자는 서비스 중단으로 인한 손해에 대해 고의 또는 중대한 과실이 없는 한
+                    책임을 지지 않습니다.</li>
+            </ol>
+        </section>
+
+        <section id="s10">
+            <h2><span class="num">10</span>지식재산권</h2>
+            <p>앱의 이름, 디자인, 화면 구성, 소프트웨어, 문서에 대한 권리는 운영자에게 있습니다. 이용자는 운영자의 사전
+                동의 없이 이를 복제·배포·수정하거나 상업적으로 이용할 수 없습니다.</p>
+            <p>이용자가 작성한 채팅 내용에 대한 권리는 이용자에게 있으며, 운영자는 서비스 제공과 안전 관리에 필요한 범위
+                안에서만 이를 처리합니다.</p>
+        </section>
+
+        <section id="s11">
+            <h2><span class="num">11</span>책임의 제한</h2>
+            <ol class="list">
+                <li>앱은 블루투스 신호 세기로 거리를 추정하므로, 기기 성능·주변 환경·배터리 상태에 따라 상대가 표시되지
+                    않거나 실제 거리와 다르게 보일 수 있습니다.</li>
+                <li>운영자는 이용자 사이에 이루어진 대화, 약속, 오프라인 만남에서 발생한 분쟁에 대해 당사자가 아닌 한
+                    책임을 지지 않습니다.</li>
+                <li>운영자는 천재지변, 통신 장애, 제3자 서비스(클라우드·광고·푸시) 장애 등 통제할 수 없는 사유로 인한
+                    손해에 대해 책임을 지지 않습니다.</li>
+                <li>이용자가 약관을 위반해 발생한 손해는 이용자가 부담합니다.</li>
+                <li>위 조항은 관련 법령이 정한 범위를 넘어 이용자의 권리를 제한하지 않습니다.</li>
+            </ol>
+        </section>
+
+        <section id="s12">
+            <h2><span class="num">12</span>데이터 삭제와 이용 종료</h2>
+            <p>이용자는 앱 설정(⚙)의 “내 데이터 영구 삭제”로 언제든지 반려견 프로필, 매칭 기록, 채팅, 신고·차단 기록을
+                서버와 기기에서 삭제할 수 있습니다. 앱을 삭제해도 기기의 정보는 함께 삭제됩니다.</p>
+            <p>서버에 남은 익명 프로필까지 지우려면 앱을 삭제하기 전에 위 기능을 실행하시거나, 아래 문의처로 요청해
+                주세요. 개인정보 처리에 관한 자세한 내용은 <a class="mail" href="./privacy.html">개인정보처리방침</a>에서
+                확인하실 수 있습니다.</p>
+        </section>
+
+        <section id="s13">
+            <h2><span class="num">13</span>준거법과 분쟁 해결</h2>
+            <p>이 약관은 대한민국 법률에 따라 해석되고 적용됩니다. 서비스 이용과 관련해 분쟁이 생기면 운영자와 이용자는
+                상호 협의로 해결하도록 노력하며, 협의가 이루어지지 않으면 민사소송법에 따른 관할 법원에 제소할 수
+                있습니다.</p>
+        </section>
+
+        <section id="s14">
+            <h2><span class="num">14</span>문의처</h2>
+            <ul class="list">
+                <li>서비스 제공자: 박종봉 (꼬리레이더)</li>
+                <li>이메일: <a class="mail" href="mailto:jbpark1121@gmail.com">jbpark1121@gmail.com</a></li>
+                <li>대응 시간: 접수 후 72시간 이내 (영업일 기준)</li>
+            </ul>
+            <p><strong>공고일 2026년 12월 7일 · 시행일 2026년 12월 7일</strong></p>
+        </section>
+
+        <footer>
+            <div class="links">
+                <a href="./privacy.html">개인정보처리방침</a>
+                <a href="mailto:jbpark1121@gmail.com">문의하기</a>
+            </div>
+            <div>꼬리레이더(Tailradar) · 이용약관 v1.0 · 2026년 12월 7일 시행</div>
+        </footer>
+    </div>
+</body>
+
+</html>
