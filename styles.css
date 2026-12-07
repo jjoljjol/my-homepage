@@ -22,6 +22,9 @@
     --lav: #8b7fd4;
     --lav-ink: #574b9e;
     --lav-soft: #f1eefc;
+    --gold: #c1901a;
+    --gold-ink: #8a6410;
+    --gold-soft: #fbf2dd;
 
     --radius: 22px;
     --radius-sm: 12px;
@@ -706,6 +709,12 @@ a {
     --accent-soft: var(--lav-soft);
 }
 
+.app-gold {
+    --accent: var(--gold);
+    --accent-ink: var(--gold-ink);
+    --accent-soft: var(--gold-soft);
+}
+
 .app-meta {
     display: flex;
     flex-wrap: wrap;
@@ -1021,6 +1030,100 @@ a {
     opacity: 0.8;
 }
 
+/* ---------- Vocab visual (Vocab Shorts Studio) ---------- */
+
+.vocab-visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(180px, 23vw, 240px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.4) 60%, transparent 74%),
+        conic-gradient(from 200deg, rgba(193, 144, 26, 0.16), transparent 46%, rgba(193, 144, 26, 0.16));
+}
+
+.vocab-frame {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.15em;
+    width: 64%;
+    aspect-ratio: 9 / 16.4;
+    padding: 13% 10%;
+    border-radius: 15px;
+    background: linear-gradient(158deg, #0d1526 0%, #101d33 100%);
+    border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+    box-shadow: 0 20px 36px -24px rgba(14, 31, 26, 0.6);
+    font-size: clamp(7px, 1.15vw, 9.5px);
+    line-height: 1.28;
+    color: #eef2ff;
+}
+
+.vocab-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82em;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: rgba(238, 242, 255, 0.55);
+}
+
+.vocab-top span:last-child {
+    color: var(--gold-soft);
+    letter-spacing: 0.04em;
+}
+
+.vocab-word {
+    font-size: 1.85em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #7fe0bd;
+    text-align: center;
+    word-break: break-word;
+}
+
+.vocab-answer {
+    margin-top: -0.35em;
+    font-size: 1.28em;
+    font-weight: 650;
+    color: #ffffff;
+    text-align: center;
+}
+
+.vocab-bar {
+    position: relative;
+    height: 0.42em;
+    margin-top: 0.2em;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+.vocab-bar span {
+    display: block;
+    height: 100%;
+    width: 62%;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--gold) 78%, #fff);
+    box-shadow: 0 0 0.6em color-mix(in srgb, var(--gold) 65%, transparent);
+    animation: vocab-tick 5.2s ease-in-out infinite;
+}
+
+@keyframes vocab-tick {
+    0% {
+        width: 26%;
+    }
+
+    55%,
+    100% {
+        width: 72%;
+    }
+}
+
 /* ---------- Open source ---------- */
 
 .repo-grid {
@@ -1280,6 +1383,11 @@ a {
 @media (prefers-reduced-motion: reduce) {
     .beta-dot {
         animation: none;
+    }
+
+    .vocab-bar span {
+        animation: none;
+        width: 62%;
     }
 }
 
@@ -1908,7 +2016,8 @@ body.board-locked {
     }
 
     .radar,
-    .deck-visual {
+    .deck-visual,
+    .vocab-visual {
         width: 150px;
     }
 
@@ -2018,7 +2127,8 @@ body.board-locked {
     }
 
     .radar,
-    .deck-visual {
+    .deck-visual,
+    .vocab-visual {
         width: 168px;
     }
 
