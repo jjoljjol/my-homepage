@@ -161,11 +161,13 @@
         <!-- Apps -->
         <section class="section wrap" id="apps" aria-labelledby="apps-title">
             <div class="section-head">
-                <p class="section-label">Apps</p>
+                <p class="section-label">Apps &amp; projects</p>
                 <h2 id="apps-title">Two apps that measure distance, not location.</h2>
                 <p class="section-sub">Both find people nearby from the Bluetooth signal already around you — no map, no
                     check-ins. Distance is estimated on the phone, and nothing is ever pinned to a place. Heart-beat's
-                    optional 200&nbsp;m radar asks for precise location only to do that arithmetic, then forgets it.</p>
+                    optional 200&nbsp;m radar asks for precise location only to do that arithmetic, then forgets it.
+                    Below them sits a different kind of build: Note9 Deck, an open-source tool that turned an old phone
+                    into hardware for my own laptop.</p>
             </div>
 
             <article class="app-card app-mint" aria-labelledby="tailradar-title">
@@ -237,6 +239,54 @@
                         <span class="blip b1"></span>
                         <span class="blip b2"></span>
                         <span class="core">♥</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="app-card app-lav" aria-labelledby="note9deck-title">
+                <div class="app-body">
+                    <div class="app-meta">
+                        <span class="app-badge">Open source</span>
+                        <span class="app-badge app-badge-quiet">Kotlin · Linux</span>
+                    </div>
+                    <h3 id="note9deck-title">Note9 Deck</h3>
+                    <p class="app-tagline">A drawer-bound Galaxy Note9, back at work as a deck and a pen tablet.</p>
+                    <p class="app-desc">One Bluetooth LE link turns an old Note9 into two tools for a Linux laptop: a
+                        3×3 icon deck whose taps fire PC actions — screenshot, mute, volume, lock — without touching
+                        the keyboard, and a drawing surface that carries S Pen pressure, tilt and hover straight into
+                        Krita and Xournal++. The phone only sends keys, the laptop runs the script, and the two devices
+                        are the whole system — no account, nothing in the cloud.</p>
+                    <ul class="chips">
+                        <li>BLE HID</li>
+                        <li>S Pen pressure</li>
+                        <li>Krita · Xournal++</li>
+                        <li>CachyOS · Hyprland</li>
+                        <li>Apache-2.0</li>
+                    </ul>
+                    <div class="app-links">
+                        <a class="btn btn-small btn-solid" href="https://github.com/jjoljjol/note9_deck-public"
+                            target="_blank" rel="noopener noreferrer">View on GitHub<span class="ext"
+                                aria-hidden="true"> ↗</span></a>
+                        <a class="btn btn-small btn-outline" href="https://www.youtube.com/shorts/WUUeBx5Eg1s"
+                            target="_blank" rel="noopener noreferrer">Watch the demo · 0:28<span class="ext"
+                                aria-hidden="true"> ↗</span></a>
+                    </div>
+                </div>
+                <div class="app-visual" aria-hidden="true">
+                    <div class="deck-visual">
+                        <div class="deck-phone">
+                            <div class="deck-keys">
+                                <span></span><span></span><span></span>
+                                <span></span><span class="is-on"></span><span></span>
+                                <span></span><span></span><span></span>
+                            </div>
+                            <div class="deck-pad">
+                                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                                    <path d="M12 76C28 34 42 82 56 42S78 58 90 24"
+                                        vector-effect="non-scaling-stroke" />
+                                </svg>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </article>
