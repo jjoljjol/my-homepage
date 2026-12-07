@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy · AIorSI</title>
+    <meta name="description"
+        content="Privacy policy for jjoljjol.github.io/my-homepage — what this site does not collect, how the public board (GitHub Issues) and the beta sign-up form work, and how Google AdSense cookies and personalized advertising can be turned off.">
+    <meta name="theme-color" content="#f7faf8">
+    <link rel="canonical" href="https://jjoljjol.github.io/my-homepage/privacy.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Privacy Policy · AIorSI">
+    <meta property="og:url" content="https://jjoljjol.github.io/my-homepage/privacy.html">
+    <meta property="og:site_name" content="AIorSI">
+    <style>
+        :root {
+            --bg: #f7faf8;
+            --surface: #ffffff;
+            --surface-2: #fbfdfc;
+            --ink: #0e1f1a;
+            --ink-2: #41544e;
+            --ink-3: #5c6f69;
+            --line: rgba(14, 31, 26, 0.10);
+            --line-soft: rgba(14, 31, 26, 0.06);
+            --mint: #0f9f78;
+            --mint-ink: #0a6c51;
+            --mint-soft: #e6f8f0;
+            --radius: 22px;
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic",
+                "Noto Sans KR", "Helvetica Neue", Arial, sans-serif;
+            --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--font);
+            font-size: 17px;
+            line-height: 1.72;
+            letter-spacing: -0.005em;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: var(--mint-ink);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(15, 159, 120, 0.35);
+        }
+
+        a:hover {
+            color: var(--mint);
+            border-bottom-color: var(--mint);
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--mint);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 clamp(20px, 5vw, 40px) 72px;
+        }
+
+        /* ---------- top bar ---------- */
+        .bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 18px clamp(20px, 5vw, 40px);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            border: 0;
+        }
+
+        .brand-mark {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            font-size: 11px;
+            font-weight: 800;
+            color: #fff;
+            background: var(--ink);
+        }
+
+        .brand em {
+            font-style: normal;
+            color: var(--ink-3);
+            font-weight: 500;
+            font-size: 12.5px;
+        }
+
+        .bar a.back {
+            font-size: 13px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 7px 14px;
+            color: var(--ink-2);
+            background: var(--surface);
+        }
+
+        .bar a.back:hover {
+            border-color: var(--mint);
+            color: var(--mint-ink);
+        }
+
+        /* ---------- header ---------- */
+        header.top {
+            padding: 18px 0 26px;
+            border-bottom: 1px solid var(--line-soft);
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--mint);
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: clamp(28px, 5vw, 34px);
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+        }
+
+        .lede {
+            margin: 0 0 12px;
+            color: var(--ink-2);
+            font-size: 16.5px;
+        }
+
+        .meta {
+            margin: 0;
+            font-size: 13px;
+            color: var(--ink-3);
+        }
+
+        /* ---------- summary ---------- */
+        .summary {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 20px 22px;
+            margin: 24px 0 34px;
+            box-shadow: 0 1px 2px rgba(14, 31, 26, 0.04), 0 6px 18px -12px rgba(14, 31, 26, 0.18);
+        }
+
+        .summary p {
+            margin: 0 0 10px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .summary ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .summary li {
+            position: relative;
+            padding-left: 22px;
+            margin: 7px 0;
+            font-size: 14.5px;
+            color: var(--ink-2);
+        }
+
+        .summary li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--mint);
+            font-weight: 700;
+        }
+
+        .summary .ko {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--line);
+            font-size: 14px;
+            color: var(--ink-2);
+        }
+
+        /* ---------- toc ---------- */
+        nav.toc {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 18px 22px 20px;
+            margin-bottom: 40px;
+        }
+
+        nav.toc p {
+            margin: 0 0 10px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--ink-3);
+            text-transform: uppercase;
+        }
+
+        nav.toc ol {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 14px;
+            columns: 2;
+            column-gap: 22px;
+        }
+
+        nav.toc li {
+            margin: 4px 0;
+            break-inside: avoid;
+            color: var(--ink-2);
+        }
+
+        nav.toc a {
+            border: 0;
+            color: var(--ink-2);
+        }
+
+        nav.toc a:hover {
+            color: var(--mint-ink);
+        }
+
+        /* ---------- body ---------- */
+        section {
+            margin: 0 0 38px;
+        }
+
+        h2 {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin: 0 0 12px;
+            font-size: 19px;
+            line-height: 1.45;
+            letter-spacing: -0.01em;
+        }
+
+        h2 .num {
+            flex: none;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--mint-ink);
+            background: var(--mint-soft);
+            border-radius: 7px;
+            padding: 2px 8px;
+            transform: translateY(-2px);
+        }
+
+        h3 {
+            margin: 22px 0 8px;
+            font-size: 15.5px;
+        }
+
+        p {
+            margin: 0 0 13px;
+            color: var(--ink-2);
+            font-size: 15.5px;
+        }
+
+        ul.list,
+        ol.list {
+            margin: 0 0 15px;
+            padding-left: 20px;
+            color: var(--ink-2);
+            font-size: 15.5px;
+        }
+
+        ul.list li,
+        ol.list li {
+            margin: 7px 0;
+        }
+
+        strong {
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        code {
+            font-family: var(--mono);
+            font-size: 13px;
+            background: var(--mint-soft);
+            color: var(--mint-ink);
+            padding: 1px 5px;
+            border-radius: 5px;
+        }
+
+        .note {
+            background: var(--mint-soft);
+            border-left: 3px solid var(--mint);
+            border-radius: 0 14px 14px 0;
+            padding: 15px 18px;
+            margin: 18px 0;
+        }
+
+        .note p {
+            margin: 0;
+            color: #14473a;
+            font-size: 14.5px;
+        }
+
+        .note p + p {
+            margin-top: 8px;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--surface);
+            margin-bottom: 16px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 460px;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            padding: 11px 14px;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid var(--line-soft);
+            color: var(--ink-2);
+        }
+
+        th {
+            background: var(--surface-2);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 12.5px;
+            white-space: nowrap;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ---------- footer ---------- */
+        footer {
+            margin-top: 44px;
+            padding-top: 22px;
+            border-top: 1px solid var(--line);
+            color: var(--ink-3);
+            font-size: 13.5px;
+        }
+
+        footer .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 12px;
+            font-size: 13.5px;
+        }
+
+        footer .links a {
+            border: 0;
+            font-weight: 600;
+        }
+
+        footer p {
+            margin: 0 0 4px;
+            color: var(--ink-3);
+            font-size: 13px;
+        }
+
+        @media (max-width: 560px) {
+            body {
+                font-size: 16px;
+            }
+
+            nav.toc ol {
+                columns: 1;
+            }
+
+            .brand em {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bar">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">AI</span>AIorSI
+            <em>Scientific Translator</em></a>
+        <a class="back" href="index.html">Back to site</a>
+    </div>
+
+    <div class="wrap">
+        <header class="top">
+            <p class="eyebrow">Privacy Policy</p>
+            <h1>Privacy Policy</h1>
+            <p class="lede">This site is the personal home of AIorSI — a page of writing, app pages and links. It has
+                no accounts, no sign-up, and no analytics of its own. The few places where information can reach me,
+                and the ways Google advertising may use cookies here, are described below.</p>
+            <p class="meta">Effective 8 December 2026 · Version 1.0 · Contact: <a
+                    href="mailto:jbpark1121@gmail.com">jbpark1121@gmail.com</a></p>
+        </header>
+
+        <div class="summary">
+            <p>The short version</p>
+            <ul>
+                <li><strong>No accounts, no tracking.</strong> The site sets no cookie of its own and runs no analytics
+                    script.</li>
+                <li><strong>The board is public.</strong> Posts are GitHub Issues, so what you write there is visible to
+                    everyone, with your GitHub username.</li>
+                <li><strong>The beta form is a Google Form.</strong> A nickname and the Gmail used with Play are sent to
+                    me through Google, only to invite you to the closed test.</li>
+                <li><strong>Ads are Google AdSense.</strong> When ads run, Google may use cookies; you can turn off
+                    personalized ads at any time.</li>
+            </ul>
+            <div class="ko">
+                <strong>한국어 요약</strong> — 이 사이트는 회원가입과 자체 분석 도구가 없습니다. 게시판은 GitHub Issues라
+                글과 아이디가 공개되고, 베타 신청은 Google Form으로 접수됩니다. 광고가 게재될 때는 Google이 쿠키를
+                사용하며, Google 광고 설정에서 맞춤 광고를 끌 수 있습니다. 광고가 없는 동안에는 광고 쿠키도 설정되지
+                않습니다.
+            </div>
+        </div>
+
+        <nav class="toc" aria-label="Contents">
+            <p>Contents</p>
+            <ol>
+                <li><a href="#s1">Who runs this site</a></li>
+                <li><a href="#s2">What the site does not collect</a></li>
+                <li><a href="#s3">The board (GitHub Issues)</a></li>
+                <li><a href="#s4">The beta sign-up form</a></li>
+                <li><a href="#s5">Email</a></li>
+                <li><a href="#s6">Google AdSense and cookies</a></li>
+                <li><a href="#s7">Turning off personalized ads</a></li>
+                <li><a href="#s8">Hosting and technical logs</a></li>
+                <li><a href="#s9">External links</a></li>
+                <li><a href="#s10">Children</a></li>
+                <li><a href="#s11">Your choices and rights</a></li>
+                <li><a href="#s12">Changes to this policy</a></li>
+            </ol>
+        </nav>
+
+        <section id="s1">
+            <h2><span class="num">01</span>Who runs this site</h2>
+            <p>This site is operated by <strong>AIorSI</strong> (Jongbong Park), an individual working in South Korea.
+                It is a static site: the pages are plain HTML, CSS and a little JavaScript served by GitHub Pages, with
+                no server of mine and no database behind it.</p>
+            <p>This policy covers <code>jjoljjol.github.io/my-homepage</code> and every page under it. The two mobile
+                apps described here — Tailradar and Heart-beat — have their own policies, linked at the bottom of this
+                page, and those documents apply when you install and use the apps.</p>
+        </section>
+
+        <section id="s2">
+            <h2><span class="num">02</span>What the site does not collect</h2>
+            <p>The site itself does not ask for, store or transmit any of the following:</p>
+            <ul class="list">
+                <li>names, email addresses, phone numbers or postal addresses through any form on this site</li>
+                <li>location data, camera or microphone access, contacts, or files</li>
+                <li>account credentials — there is no account or login on this site</li>
+                <li>behavioural analytics, heatmaps, session recording, or advertising identifiers set by my own code
+                </li>
+                <li>payment information — nothing here is sold directly</li>
+            </ul>
+            <p>The site uses no preference cookies and stores nothing in your browser's local storage. Your browser may
+                keep ordinary HTTP cache copies of pages so that they load faster; that is local to your device.</p>
+        </section>
+
+        <section id="s3">
+            <h2><span class="num">03</span>The board (GitHub Issues)</h2>
+            <p>The “Board” section lists posts that are, in technical terms, <strong>issues on a public GitHub
+                    repository</strong>. When the page loads, your browser requests the issue list from GitHub's public
+                API; nothing about you is sent to me in that request beyond what GitHub normally receives.</p>
+            <p>If you write a post or a comment, you do it on GitHub, with your GitHub account, and this is what follows:
+            </p>
+            <ul class="list">
+                <li>your <strong>GitHub username</strong>, avatar, the text you write, and the time are publicly
+                    visible to anyone, and may be indexed by search engines</li>
+                <li>the post stays on GitHub until it is deleted there; deleting it on GitHub removes it from this site
+                    as well</li>
+                <li>GitHub's own privacy statement and terms apply to that content and to your account</li>
+            </ul>
+            <div class="note">
+                <p>Please do not put anything private in a board post — an address, a phone number, a medical detail,
+                    or a screenshot with personal information in it. A public post is not a private message to me.</p>
+            </div>
+        </section>
+
+        <section id="s4">
+            <h2><span class="num">04</span>The beta sign-up form</h2>
+            <p>Tailradar and Heart-beat are going into Google Play closed testing. The “Join the beta test” button
+                opens a <strong>Google Form</strong>. What you enter there — a nickname and the Gmail address signed in
+                to Google Play — is sent through Google's form service to my Google account.</p>
+            <ul class="list">
+                <li><strong>Why:</strong> only to send you the closed-test invite link for the app you asked about, and
+                    to notice when a build fails for testers.</li>
+                <li><strong>How long:</strong> until the closed test for that app ends, then deleted; ask me at any time
+                    and I will delete your row sooner.</li>
+                <li><strong>Who else sees it:</strong> Google, as the form provider. I do not sell it, publish it, or
+                    add you to a mailing list.</li>
+                <li>Google's handling of form responses is covered by Google's own privacy policy.</li>
+            </ul>
+            <p>You can also simply email me the address instead of using the form, and you can ask to be removed from
+                the tester list at any time.</p>
+        </section>
+
+        <section id="s5">
+            <h2><span class="num">05</span>Email</h2>
+            <p>If you email <a href="mailto:jbpark1121@gmail.com">jbpark1121@gmail.com</a>, I receive your address, your
+                message and anything you attach. I keep it to answer you, and for no other purpose. Routine
+                correspondence is deleted within a year after the conversation ends; if you want your message removed
+                sooner, say so and I will delete it.</p>
+        </section>
+
+        <section id="s6">
+            <h2><span class="num">06</span>Google AdSense and cookies</h2>
+            <p>To cover the cost of running the site, I may display advertising through <strong>Google
+                    AdSense</strong>. When ads are shown, Google and its partners may use cookies, web beacons and
+                device identifiers to:</p>
+            <ul class="list">
+                <li>serve ads and limit how often the same ad appears</li>
+                <li>measure ad impressions and clicks</li>
+                <li>show ads based on your earlier visits to this and other websites (personalized advertising)</li>
+            </ul>
+            <p>In that process Google may receive the page URL, the time of the request, your approximate region derived
+                from your IP address, browser and device type, language, and ad interaction data. Google's use of
+                advertising cookies is described here:</p>
+            <ul class="list">
+                <li><a href="https://policies.google.com/technologies/ads" target="_blank"
+                        rel="noopener noreferrer">How Google uses cookies in advertising</a></li>
+                <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google
+                        Privacy Policy</a></li>
+            </ul>
+            <p>If you visit from the European Economic Area, the United Kingdom or Switzerland, a Google-certified
+                consent management platform asks for your choice about cookies and personalized ads before they are
+                used. Declining does not restrict any part of this site.</p>
+            <div class="note">
+                <p>While no ads are running, no advertising cookies are set through this site. I use no other
+                    third-party scripts — no analytics, no fonts loaded from ad networks, no social embeds.</p>
+            </div>
+        </section>
+
+        <section id="s7">
+            <h2><span class="num">07</span>Turning off personalized ads</h2>
+            <p>You can control advertising cookies without leaving the site:</p>
+            <ul class="list">
+                <li><strong>Google Ads Settings</strong> — turn off personalized ads at <a
+                        href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">adssettings.google.com</a>
+                </li>
+                <li><strong>Your browser</strong> — block or delete cookies for this site; you will still see ads, but
+                    they will not be based on your browsing history</li>
+                <li><strong>Industry opt-outs</strong> — <a href="https://www.aboutads.info/choices/" target="_blank"
+                        rel="noopener noreferrer">aboutads.info/choices</a> or <a
+                        href="https://www.youronlinechoices.eu/" target="_blank"
+                        rel="noopener noreferrer">youronlinechoices.eu</a></li>
+                <li><strong>Mobile advertising ID</strong> — on Android, Settings → Google → Ads, then delete or reset
+                    the advertising ID</li>
+            </ul>
+            <p>Blocking cookies does not affect any content on this site; every page is plain HTML and works without
+                them.</p>
+        </section>
+
+        <section id="s8">
+            <h2><span class="num">08</span>Hosting and technical logs</h2>
+            <p>The site is hosted on <strong>GitHub Pages</strong>. Like any web host, GitHub processes connection data
+                such as IP address, browser type and request time in order to deliver pages, keep the service secure
+                and prevent abuse. That processing is governed by <a
+                    href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+                    target="_blank" rel="noopener noreferrer">GitHub's privacy statement</a>, not by me. I do not have
+                access to those logs.</p>
+        </section>
+
+        <section id="s9">
+            <h2><span class="num">09</span>External links</h2>
+            <p>Pages here link out to YouTube, GitHub, Google Play, Google Forms and the app privacy policies. Once you
+                follow a link, the destination site's own policy applies, and it may set its own cookies — for example
+                YouTube's. I am not responsible for how those sites handle your information.</p>
+        </section>
+
+        <section id="s10">
+            <h2><span class="num">10</span>Children</h2>
+            <p>This site is not directed at children under 14 and I do not knowingly collect information from them. The
+                Heart-beat app is intended for adults aged 18 and over. If you believe a child's information has
+                reached me — for example through email or the beta form — tell me and I will delete it promptly.</p>
+        </section>
+
+        <section id="s11">
+            <h2><span class="num">11</span>Your choices and rights</h2>
+            <p>Depending on where you live, you may have the right to ask what personal data I hold about you, to have
+                it corrected or deleted, or to object to its use. In practice, the data I hold is limited to:</p>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Where it comes from</th>
+                            <th>What I hold</th>
+                            <th>How to have it removed</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Email to me</td>
+                            <td>Your address and our correspondence</td>
+                            <td>Ask by email; deleted on request</td>
+                        </tr>
+                        <tr>
+                            <td>Beta sign-up form</td>
+                            <td>Nickname and Gmail address</td>
+                            <td>Ask by email; removed from the tester list</td>
+                        </tr>
+                        <tr>
+                            <td>Board post on GitHub</td>
+                            <td>Your GitHub username and the post text</td>
+                            <td>Delete or edit the issue on GitHub yourself, or ask me to</td>
+                        </tr>
+                        <tr>
+                            <td>Advertising cookies</td>
+                            <td>Held by Google, not by me</td>
+                            <td>Google Ads Settings or browser controls</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Write to <a href="mailto:jbpark1121@gmail.com">jbpark1121@gmail.com</a> and I will answer within 72 hours
+                on business days. You can also complain to your local data protection authority; in Korea that is the
+                Personal Information Protection Commission (privacy.go.kr, 118 without an area code).</p>
+        </section>
+
+        <section id="s12">
+            <h2><span class="num">12</span>Changes to this policy</h2>
+            <p>If this policy changes, the new version appears on this page with a new effective date, and material
+                changes are announced at least seven days in advance on the site's board. Previous versions are
+                available on request by email.</p>
+            <p><strong>Published 8 December 2026 · Effective 8 December 2026.</strong></p>
+        </section>
+
+        <footer>
+            <div class="links">
+                <a href="index.html">Home</a>
+                <a href="tailradar/privacy.html">Tailradar privacy</a>
+                <a href="tailradar/terms.html">Tailradar terms</a>
+                <a href="heart-beat/privacy.html">Heart-beat privacy</a>
+                <a href="heart-beat/terms.html">Heart-beat terms</a>
+                <a href="mailto:jbpark1121@gmail.com">Contact</a>
+            </div>
+            <p>AIorSI · Privacy Policy v1.0 · Effective 8 December 2026</p>
+            <p>This site is a personal project, not a company service.</p>
+        </footer>
+    </div>
+</body>
+
+</html>
