@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <title>layout preview</title>
     <style>
-        body { margin: 0; background: #222; display: flex; gap: 20px; padding: 20px; font-family: sans-serif; }
+        body { margin: 0; background: #333; display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; font-family: sans-serif; }
         figure { margin: 0; }
         figcaption { color: #fff; font-size: 12px; padding: 4px 0; }
         iframe { border: 0; background: #fff; display: block; }
@@ -13,9 +13,10 @@
 </head>
 
 <body>
-    <figure><figcaption>390</figcaption><iframe id="p390" src="./index.html" width="390" height="844"></iframe></figure>
-    <figure><figcaption>768</figcaption><iframe id="p768" src="./index.html" width="768" height="900"></iframe></figure>
-    <figure><figcaption>1100</figcaption><iframe id="p1100" src="./index.html" width="1100" height="900"></iframe></figure>
+    <figure><figcaption>M1 top 390</figcaption><iframe title="m1" src="./index.html" width="390" height="844"></iframe></figure>
+    <figure><figcaption>M2 apps 390</figcaption><iframe title="m2" src="./index.html#apps" width="390" height="844"></iframe></figure>
+    <figure><figcaption>M3 contact 390</figcaption><iframe title="m3" src="./index.html#contact" width="390" height="844"></iframe></figure>
+    <figure><figcaption>T 820</figcaption><iframe title="t" src="./index.html" width="820" height="844"></iframe></figure>
 </body>
 
 </html>
