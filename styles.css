@@ -958,7 +958,7 @@ a {
 .deck-phone {
     display: flex;
     flex-direction: column;
-    width: 46%;
+    width: 50%;
     aspect-ratio: 9 / 16.6;
     padding: 7%;
     border-radius: 14px;
@@ -971,7 +971,7 @@ a {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(3, 1fr);
-    gap: 3px;
+    gap: 4px;
     height: 58%;
 }
 
