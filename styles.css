@@ -28,6 +28,9 @@
     --amber: #c2711b;
     --amber-ink: #8f4f0c;
     --amber-soft: #fdf1e2;
+    --sky: #3b7dd8;
+    --sky-ink: #255c9e;
+    --sky-soft: #eaf2fd;
 
     --radius: 22px;
     --radius-sm: 12px;
@@ -722,6 +725,12 @@ a {
     --accent: var(--amber);
     --accent-ink: var(--amber-ink);
     --accent-soft: var(--amber-soft);
+}
+
+.app-sky {
+    --accent: var(--sky);
+    --accent-ink: var(--sky-ink);
+    --accent-soft: var(--sky-soft);
 }
 
 .app-meta {
@@ -2291,4 +2300,98 @@ body.board-locked {
         opacity: 1;
         transform: none;
     }
+}
+
+
+/* Vocab 10K visual */
+.vocab-visual {
+    display: grid;
+    place-items: center;
+    height: 100%;
+}
+
+.vocab-frame {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.7em;
+    width: 76%;
+    aspect-ratio: 9 / 13;
+    padding: 9% 9%;
+    border-radius: 16px;
+    background: linear-gradient(160deg, #0b121a 0%, #151d2a 100%);
+    border: 1px solid color-mix(in srgb, var(--accent) 46%, transparent);
+    box-shadow: 0 20px 36px -24px rgba(14, 31, 26, 0.6);
+    font-size: clamp(7px, 1.15vw, 9.5px);
+    line-height: 1.25;
+    color: #eef2f6;
+}
+
+.vocab-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8em;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: rgba(238, 242, 246, 0.52);
+}
+
+.vocab-word {
+    font-size: 2.5em;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.vocab-mean {
+    font-size: 1.15em;
+    font-weight: 700;
+    color: #cfe0ff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.vocab-ex {
+    font-size: 1em;
+    color: rgba(238, 242, 246, 0.62);
+}
+
+.vocab-bar {
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+.vocab-bar span {
+    display: block;
+    width: 62%;
+    height: 100%;
+    background: var(--accent);
+}
+
+.vocab-judge {
+    display: flex;
+    gap: 0.5em;
+}
+
+.vocab-judge em,
+.vocab-judge strong {
+    flex: 1;
+    text-align: center;
+    padding: 0.55em 0;
+    border-radius: 6px;
+    font-style: normal;
+    font-weight: 700;
+}
+
+.vocab-judge em {
+    background: rgba(255, 120, 110, 0.18);
+    color: #ffb3ad;
+}
+
+.vocab-judge strong {
+    background: rgba(60, 220, 160, 0.2);
+    color: #8ff0c8;
 }
