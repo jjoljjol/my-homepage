@@ -2944,3 +2944,82 @@ body.board-locked {
     background: rgba(60, 220, 160, 0.2);
     color: #8ff0c8;
 }
+
+/* C·H·N·O Crash card visual */
+.crash-visual {
+    display: grid;
+    place-items: center;
+    width: clamp(180px, 23vw, 240px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.35) 60%, transparent 74%),
+        conic-gradient(from 200deg, rgba(255, 154, 52, 0.20), transparent 46%, rgba(154, 168, 255, 0.20));
+}
+
+.crash-frame {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.7em;
+    width: 78%;
+    aspect-ratio: 9 / 13;
+    padding: 9% 9%;
+    border-radius: 15px;
+    background: linear-gradient(165deg, #25130c 0%, #141735 58%, #05070d 100%);
+    border: 1px solid color-mix(in srgb, var(--lav) 46%, transparent);
+    box-shadow: 0 20px 36px -24px rgba(14, 12, 31, 0.65);
+    font-size: clamp(7px, 1.15vw, 9.5px);
+    line-height: 1.25;
+    color: #eef2ff;
+    font-variant-numeric: tabular-nums;
+}
+
+.crash-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78em;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: rgba(238, 242, 255, 0.55);
+}
+
+.crash-value {
+    font-size: 2.1em;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #ffb266;
+}
+
+.crash-value span {
+    font-size: 0.45em;
+    margin-left: 0.15em;
+    color: rgba(255, 178, 102, 0.7);
+}
+
+.crash-mood {
+    font-size: 0.8em;
+    color: rgba(238, 242, 255, 0.6);
+    margin-top: -0.3em;
+}
+
+.crash-bar {
+    height: 0.55em;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff9a34, #ff6f61 38%, #6a73ff 72%, #8fb4ea);
+}
+
+.crash-rows {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.6em;
+    font-size: 0.8em;
+    color: rgba(238, 242, 255, 0.6);
+}
+
+.crash-rows strong {
+    color: #ffffff;
+    font-weight: 700;
+}
