@@ -844,6 +844,93 @@ a {
     color: #6b6156;
 }
 
+/* Burn-Rate Clock — 회의비 미터 */
+
+.burn-visual {
+    display: grid;
+    place-items: center;
+    width: clamp(180px, 23vw, 240px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.35) 60%, transparent 74%),
+        conic-gradient(from 200deg, rgba(193, 144, 26, 0.18), transparent 48%, rgba(193, 144, 26, 0.14));
+}
+
+.burn-frame {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.75em;
+    width: 78%;
+    aspect-ratio: 9 / 13;
+    padding: 10% 10%;
+    border-radius: 15px;
+    background: linear-gradient(158deg, #12181d 0%, #1b242c 100%);
+    border: 1px solid color-mix(in srgb, var(--gold) 46%, transparent);
+    box-shadow: 0 20px 36px -24px rgba(14, 31, 26, 0.6);
+    font-size: clamp(7px, 1.15vw, 9.5px);
+    line-height: 1.25;
+    color: #eef2f6;
+    font-variant-numeric: tabular-nums;
+}
+
+.burn-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78em;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: rgba(238, 242, 246, 0.5);
+}
+
+.burn-value {
+    font-size: 2.15em;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #ffce7a;
+}
+
+.burn-value span {
+    margin-left: 0.12em;
+    font-size: 0.42em;
+    font-weight: 700;
+    color: #d8a02a;
+    letter-spacing: 0;
+}
+
+.burn-dash {
+    height: 0;
+    border-top: 1px dashed rgba(255, 206, 122, 0.35);
+}
+
+.burn-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 0.8em;
+    color: rgba(238, 242, 246, 0.62);
+}
+
+.burn-row strong { color: #ffce7a; font-weight: 700; }
+
+.burn-bar {
+    height: 0.4em;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.burn-bar span {
+    display: block;
+    height: 100%;
+    width: 73%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #b07d12, #ffce7a);
+}
+
 .sigma-visual {
     display: grid;
     place-items: center;
