@@ -1786,6 +1786,19 @@ body.board-locked {
     backdrop-filter: blur(3px);
 }
 
+/* A post with slides uses more of the screen so one slide fits whole. */
+@media (min-width: 561px) {
+    .board-modal.has-pdf {
+        width: min(760px, calc(100vw - 32px));
+        max-width: 760px;
+        max-height: min(94vh, 900px);
+    }
+
+    .board-modal.has-pdf .board-modal-inner {
+        max-height: min(94vh, 900px);
+    }
+}
+
 .board-modal-inner {
     display: flex;
     flex-direction: column;
@@ -1872,6 +1885,176 @@ body.board-locked {
 .board-modal-comments:hover {
     color: var(--ink);
     border-bottom-color: var(--ink-3);
+}
+
+/* Inline PDF slides inside a post */
+
+.post-pdf {
+    margin: 0 0 24px;
+}
+.post-pdf-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background:
+        radial-gradient(120% 120% at 50% 0%, rgba(15, 159, 120, 0.06), transparent 62%),
+        var(--surface-2);
+    overflow: hidden;
+    touch-action: pan-y;
+}
+
+.post-pdf-canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 14px 34px -22px rgba(14, 31, 26, 0.5);
+    touch-action: pan-y;
+}
+
+.post-pdf.is-error .post-pdf-canvas {
+    display: none;
+}
+
+.post-pdf-status {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 18px 56px;
+    text-align: center;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ink-3);
+    pointer-events: none;
+}
+
+.post-pdf-status[hidden] {
+    display: none;
+}
+
+.post-pdf-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0 0 2px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: var(--ink);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+}
+
+.post-pdf-nav.is-prev {
+    left: 8px;
+}
+
+.post-pdf-nav.is-next {
+    right: 8px;
+}
+
+.post-pdf-nav:hover:not(:disabled) {
+    border-color: rgba(14, 31, 26, 0.24);
+    background: #fff;
+}
+
+.post-pdf-nav:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.post-pdf-nav[hidden] {
+    display: none;
+}
+
+.post-pdf.is-single .post-pdf-nav {
+    display: none;
+}
+
+.post-pdf-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-top: 10px;
+}
+
+.post-pdf-count {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+}
+
+.post-pdf-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.post-pdf-open,
+.post-pdf-save {
+    font-size: 12.5px;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.post-pdf-open:hover,
+.post-pdf-save:hover {
+    color: var(--ink);
+    border-color: rgba(14, 31, 26, 0.24);
+}
+
+@media (max-width: 560px) {
+    .post-pdf-stage {
+        min-height: 150px;
+        padding: 10px;
+        border-radius: 16px;
+    }
+
+    .post-pdf-nav {
+        width: 34px;
+        height: 34px;
+        font-size: 20px;
+    }
+
+    .post-pdf-nav.is-prev {
+        left: 4px;
+    }
+
+    .post-pdf-nav.is-next {
+        right: 4px;
+    }
+
+    .post-pdf-status {
+        padding: 14px 46px;
+        font-size: 12.5px;
+    }
 }
 
 /* Rendered Markdown inside a post */

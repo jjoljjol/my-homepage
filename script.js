@@ -420,6 +420,352 @@
         listEl.appendChild(item);
     }
 
+    /* ---------- inline PDF slide viewer ----------
+       A post can attach a carousel PDF. Rather than send the reader off the
+       page, the first .pdf link in the body is drawn as slides above the text.
+       PDF.js paints each page onto a <canvas>: an <iframe>/<embed> PDF is a
+       blank frame or a download bar on most phone browsers. If the library or
+       the file cannot load, the plain link in the post still works. */
+
+    var PDF_JS_VERSION = '3.11.174';
+    var PDF_JS_SOURCES = [
+        'https://cdn.jsdelivr.net/npm/pdfjs-dist@' + PDF_JS_VERSION + '/build/pdf.min.js',
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/' + PDF_JS_VERSION + '/pdf.min.js'
+    ];
+    var pdfJsPromise = null;
+    var activePdf = null;
+
+    /* Only an https link that ends in .pdf is a candidate. */
+    function findPdfUrl(body) {
+        var pattern = /\]\(\s*(https:\/\/[^\s)]+?\.pdf(?:[?#][^\s)]*)?)\s*\)/ig;
+        var match;
+        while ((match = pattern.exec(String(body || '')))) {
+            var url = match[1];
+            if (safeUrl(url)) return url;
+        }
+        return null;
+    }
+
+    function loadPdfJs() {
+        if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+        if (pdfJsPromise) return pdfJsPromise;
+
+        pdfJsPromise = new Promise(function (resolve, reject) {
+            var index = 0;
+
+            function next() {
+                if (index >= PDF_JS_SOURCES.length) {
+                    pdfJsPromise = null;
+                    reject(new Error('PDF.js unavailable'));
+                    return;
+                }
+                var src = PDF_JS_SOURCES[index++];
+                var script = document.createElement('script');
+                script.src = src;
+                script.async = true;
+                script.crossOrigin = 'anonymous';
+                script.onload = function () {
+                    var lib = window.pdfjsLib;
+                    if (!lib) { next(); return; }
+                    try {
+                        lib.GlobalWorkerOptions.workerSrc =
+                            src.replace(/pdf\.min\.js$/, 'pdf.worker.min.js');
+                    } catch (e) { /* the fake worker still renders */ }
+                    resolve(lib);
+                };
+                script.onerror = function () {
+                    script.remove();
+                    next();
+                };
+                document.head.appendChild(script);
+            }
+
+            next();
+        });
+
+        return pdfJsPromise;
+    }
+
+    function destroyPdfViewer() {
+        if (!activePdf) return;
+        var viewer = activePdf;
+        activePdf = null;
+        viewer.destroy();
+    }
+
+    function mountPdfViewer(url) {
+        destroyPdfViewer();
+        if (!modalBody) return null;
+
+        var root = document.createElement('section');
+        root.className = 'post-pdf';
+        root.setAttribute('aria-label', 'PDF slides');
+        /* Static markup only; the URL is attached below through DOM properties. */
+        root.innerHTML =
+            '<div class="post-pdf-stage">' +
+            '<canvas class="post-pdf-canvas" role="img" aria-label="PDF slide"></canvas>' +
+            '<p class="post-pdf-status" role="status">Loading PDF…</p>' +
+            '<button type="button" class="post-pdf-nav is-prev" aria-label="Previous slide">‹</button>' +
+            '<button type="button" class="post-pdf-nav is-next" aria-label="Next slide">›</button>' +
+            '</div>' +
+            '<div class="post-pdf-bar">' +
+            '<span class="post-pdf-count" aria-live="polite">– / –</span>' +
+            '<span class="post-pdf-actions">' +
+            '<a class="post-pdf-open" target="_blank" rel="noopener noreferrer">Open PDF' +
+            '<span class="ext" aria-hidden="true"> ↗</span></a>' +
+            '<a class="post-pdf-save" download>Download</a>' +
+            '</span>' +
+            '</div>';
+
+        var openLink = root.querySelector('.post-pdf-open');
+        if (openLink) openLink.href = url;
+        var saveLink = root.querySelector('.post-pdf-save');
+        if (saveLink) {
+            saveLink.href = url;
+            var name = url.split('#')[0].split('?')[0].split('/').pop();
+            if (name) saveLink.setAttribute('download', name);
+        }
+
+        activePdf = makePdfViewer(root, url);
+        modalBody.insertBefore(root, modalBody.firstChild);
+        return activePdf;
+    }
+
+    function makePdfViewer(root, url) {
+        var stage = root.querySelector('.post-pdf-stage');
+        var bar = root.querySelector('.post-pdf-bar');
+        var canvas = root.querySelector('.post-pdf-canvas');
+        var statusEl = root.querySelector('.post-pdf-status');
+        var countEl = root.querySelector('.post-pdf-count');
+        var prevBtn = root.querySelector('.post-pdf-nav.is-prev');
+        var nextBtn = root.querySelector('.post-pdf-nav.is-next');
+        var ctx = canvas ? canvas.getContext('2d') : null;
+
+        var doc = null;
+        var pageNum = 1;
+        var pageCount = 0;
+        var renderTask = null;
+        var requestId = 0;
+        var destroyed = false;
+        var resizeTimer = null;
+        var observer = null;
+        var lastWidth = 0;
+
+        function setStatus(text) {
+            if (!statusEl) return;
+            statusEl.textContent = text || '';
+            statusEl.hidden = !text;
+        }
+
+        function updateControls() {
+            if (countEl) countEl.textContent = pageCount ? pageNum + ' / ' + pageCount : '– / –';
+            if (prevBtn) prevBtn.disabled = !pageCount || pageNum <= 1;
+            if (nextBtn) nextBtn.disabled = !pageCount || pageNum >= pageCount;
+            root.classList.toggle('is-single', pageCount === 1);
+        }
+
+        /* Fit one whole slide plus its controls into the readable part of the
+           dialog: never wider than the post column, never taller than the body. */
+        function fitScale(base) {
+            var stageStyle = window.getComputedStyle(stage);
+            var padX = (parseFloat(stageStyle.paddingLeft) || 0) + (parseFloat(stageStyle.paddingRight) || 0);
+            var padY = (parseFloat(stageStyle.paddingTop) || 0) + (parseFloat(stageStyle.paddingBottom) || 0);
+            var availableWidth = Math.max(160, stage.clientWidth - padX);
+
+            var bodyStyle = modalBody ? window.getComputedStyle(modalBody) : null;
+            var bodyPadY = bodyStyle
+                ? (parseFloat(bodyStyle.paddingTop) || 0) + (parseFloat(bodyStyle.paddingBottom) || 0)
+                : 0;
+            var barBlock = 46;
+            if (bar) barBlock = (bar.offsetHeight || 35) + 11;
+
+            var bodyHeight = modalBody ? modalBody.clientHeight : 0;
+            var availableHeight = bodyHeight > 300 ? bodyHeight - bodyPadY - padY - barBlock : 0;
+            if (availableHeight < 160) availableHeight = Math.round(window.innerHeight * 0.5);
+
+            return Math.min(availableWidth / base.width, availableHeight / base.height);
+        }
+
+        function paint(page) {
+            if (!ctx || !canvas) return Promise.resolve();
+
+            var base = page.getViewport({ scale: 1 });
+            var scale = fitScale(base);
+            var dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 3);
+            var viewport = page.getViewport({ scale: scale });
+            var cssWidth = Math.round(viewport.width);
+            var cssHeight = Math.round(viewport.height);
+
+            canvas.style.width = cssWidth + 'px';
+            canvas.style.height = cssHeight + 'px';
+            canvas.width = Math.round(cssWidth * dpr);
+            canvas.height = Math.round(cssHeight * dpr);
+            lastWidth = Math.round(stage.clientWidth);
+
+            if (renderTask) {
+                try { renderTask.cancel(); } catch (e) { /* already finished */ }
+                renderTask = null;
+            }
+
+            var task = page.render({
+                canvasContext: ctx,
+                viewport: viewport,
+                transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null
+            });
+            renderTask = task;
+
+            return task.promise.then(function () {
+                if (destroyed) return;
+                if (renderTask === task) renderTask = null;
+                root.classList.add('is-ready');
+                canvas.setAttribute('aria-label', 'PDF slide ' + pageNum + ' of ' + pageCount);
+                setStatus('');
+            });
+        }
+
+        function show(n) {
+            if (!doc) return;
+            var target = Math.min(Math.max(1, n), pageCount || 1);
+            pageNum = target;
+            updateControls();
+
+            var id = ++requestId;
+            setStatus('Loading slide ' + target + '…');
+
+            doc.getPage(target).then(function (page) {
+                if (destroyed || id !== requestId) return;
+                return paint(page);
+            }).catch(function (err) {
+                if (destroyed || id !== requestId) return;
+                if (err && err.name === 'RenderingCancelledException') return;
+                setStatus('This slide could not be drawn — open the PDF below.');
+            });
+        }
+
+        function step(delta) {
+            if (!pageCount) return;
+            var next = pageNum + delta;
+            if (next < 1 || next > pageCount) return;
+            show(next);
+        }
+
+        function fail() {
+            if (destroyed) return;
+            root.classList.add('is-error');
+            setStatus('PDF preview could not load here. Open or download it below.');
+            if (countEl) countEl.textContent = 'PDF';
+            if (prevBtn) prevBtn.hidden = true;
+            if (nextBtn) nextBtn.hidden = true;
+        }
+
+        function start() {
+            updateControls();
+            setStatus('Loading PDF…');
+            loadPdfJs().then(function (pdfjs) {
+                return pdfjs.getDocument({ url: url, isEvalSupported: false }).promise;
+            }).then(function (loaded) {
+                if (destroyed) {
+                    try { loaded.destroy(); } catch (e) { /* gone */ }
+                    return;
+                }
+                doc = loaded;
+                pageCount = doc.numPages;
+                pageNum = 1;
+                updateControls();
+                show(1);
+            }).catch(fail);
+        }
+
+        function onResize() {
+            if (!doc) return;
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(function () {
+                if (destroyed) return;
+                var width = Math.round(stage.clientWidth);
+                if (Math.abs(width - lastWidth) < 8) return;
+                show(pageNum);
+            }, 160);
+        }
+
+        function onKey(event) {
+            if (!pageCount || !modal) return;
+            if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                step(1);
+            } else if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                step(-1);
+            }
+        }
+
+        /* Swipe: one finger, mostly horizontal, at least 40px. */
+        var touchX = 0;
+        var touchY = 0;
+        var touched = false;
+
+        if (stage) {
+            stage.addEventListener('touchstart', function (event) {
+                if (event.touches.length !== 1) { touched = false; return; }
+                touched = true;
+                touchX = event.touches[0].clientX;
+                touchY = event.touches[0].clientY;
+            }, { passive: true });
+
+            stage.addEventListener('touchend', function (event) {
+                if (!touched) return;
+                touched = false;
+                var touch = event.changedTouches && event.changedTouches[0];
+                if (!touch) return;
+                var dx = touch.clientX - touchX;
+                var dy = touch.clientY - touchY;
+                if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+                if (dx < 0) step(1); else step(-1);
+            }, { passive: true });
+
+            stage.addEventListener('touchcancel', function () { touched = false; }, { passive: true });
+        }
+
+        if (prevBtn) prevBtn.addEventListener('click', function () { step(-1); });
+        if (nextBtn) nextBtn.addEventListener('click', function () { step(1); });
+        if (modal) modal.addEventListener('keydown', onKey);
+
+        if (window.ResizeObserver && stage) {
+            observer = new ResizeObserver(onResize);
+            observer.observe(stage);
+        } else {
+            window.addEventListener('resize', onResize);
+        }
+
+        function destroy() {
+            destroyed = true;
+            requestId += 1;
+
+            if (renderTask) {
+                try { renderTask.cancel(); } catch (e) { /* already finished */ }
+                renderTask = null;
+            }
+            if (observer) {
+                observer.disconnect();
+                observer = null;
+            } else {
+                window.removeEventListener('resize', onResize);
+            }
+            clearTimeout(resizeTimer);
+            if (modal) modal.removeEventListener('keydown', onKey);
+
+            if (doc) {
+                try { doc.destroy(); } catch (e) { /* already gone */ }
+                doc = null;
+            }
+            if (canvas) {
+                canvas.width = 0;
+                canvas.height = 0;
+            }
+        }
+
+        return { start: start, show: show, destroy: destroy };
+    }
+
     /* ---------- modal ---------- */
 
     var modal = document.getElementById('board-modal');
@@ -444,6 +790,11 @@
         if (modalNum) modalNum.textContent = post.number ? '#' + post.number : '';
         modalBody.innerHTML = renderMarkdown(post.body);
 
+        /* A post with an attached PDF gets slides above its text. */
+        var pdfUrl = findPdfUrl(post.body);
+        if (pdfUrl) mountPdfViewer(pdfUrl); else destroyPdfViewer();
+        modal.classList.toggle('has-pdf', !!pdfUrl);
+
         if (modalLink) {
             modalLink.href = post.html_url || ISSUES_URL;
         }
@@ -463,10 +814,19 @@
         modal.showModal();
         document.body.classList.add('board-locked');
         if (modalClose) modalClose.focus();
+
+        /* The dialog has no width until it is shown, so the canvas is sized now. */
+        var viewer = activePdf;
+        if (viewer) {
+            requestAnimationFrame(function () {
+                if (activePdf === viewer) viewer.start();
+            });
+        }
     }
 
     if (modal) {
         modal.addEventListener('close', function () {
+            destroyPdfViewer();
             document.body.classList.remove('board-locked');
             if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
         });
