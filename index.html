@@ -10,7 +10,7 @@
         crossorigin="anonymous"></script>
     <title>AIorSI — Scientific Translator &amp; Indie Builder</title>
     <meta name="description"
-        content="AIorSI — molecular biology PhD, scientific translator and indie builder. Five free browser apps (a caffeine sleep timer, Vocab 10K, Sigma Desk, K-World Timeline and a meeting-cost clock), two privacy-first Bluetooth apps that never ask for your coordinates, and open-source desktop tools.">
+        content="AIorSI — molecular biology PhD, scientific translator and indie builder. Six free browser apps (a caffeine sleep timer, Vocab 10K, Sigma Desk, K-World Timeline, a meeting-cost clock and Alco-Clear), two privacy-first Bluetooth apps that never ask for your coordinates, and open-source desktop tools.">
     <meta name="theme-color" content="#f7faf8">
     <meta name="author" content="AIorSI">
     <link rel="canonical" href="https://jjoljjol.github.io/my-homepage/">
@@ -75,7 +75,7 @@
                     <p class="hero-tagline">A molecular biology PhD who turns deep science into plain language and
                         simple products — on video, and in the apps below.</p>
                     <p class="hero-lede">AIorSI is where that work goes public: short videos on AI and biology, notes
-                        from whatever I am building, four browser apps you can open right now, and two mobile apps that
+                        from whatever I am building, six browser apps you can open right now, and two mobile apps that
                         measure distance without ever asking where you are.</p>
                     <div class="hero-actions">
                         <a class="btn btn-primary btn-youtube" href="https://www.youtube.com/@AIorSI" target="_blank"
@@ -103,8 +103,8 @@
                     </a>
                     <a class="now-item now-sky" href="#apps">
                         <span class="now-dot"></span>
-                        <span class="now-text"><strong>Five web apps</strong><em>Caffeine timer · Vocab 10K · Sigma
-                                Desk · K-World Timeline · Burn-Rate Clock</em></span>
+                        <span class="now-text"><strong>Six web apps</strong><em>Caffeine timer · Vocab 10K · Sigma
+                                Desk · K-World · Burn-Rate · Alco-Clear</em></span>
                         <span class="now-arrow" aria-hidden="true">→</span>
                     </a>
                     <a class="now-item" href="#apps">
@@ -177,8 +177,8 @@
         <section class="section wrap" id="apps" aria-labelledby="apps-title">
             <div class="section-head">
                 <p class="section-label">Apps &amp; projects</p>
-                <h2 id="apps-title">Five web apps you can open right now, and two on the way to the store.</h2>
-                <p class="section-sub">Everything below runs without an account. The five browser apps open on any
+                <h2 id="apps-title">Six web apps you can open right now, and two on the way to the store.</h2>
+                <p class="section-sub">Everything below runs without an account. The six browser apps open on any
                     device and keep your records in the browser itself; the two Android apps find people nearby from
                     the Bluetooth signal already around you, with no map and no check-ins. Distance is estimated on
                     the phone, and nothing is pinned to a place. Heart-beat's optional 200&nbsp;m radar asks for
@@ -434,7 +434,58 @@
                 </div>
             </article>
 
-<div class="app-group-head">
+            <article class="app-card app-rose" aria-labelledby="alcoclear-title">
+                <div class="app-body">
+                    <div class="app-meta">
+                        <span class="app-badge">Web app</span>
+                        <span class="app-badge app-badge-quiet">Free · No install · Offline</span>
+                    </div>
+                    <h3 id="alcoclear-title">Alco-Clear <span class="app-hangul">알코올 분해 타이머</span></h3>
+                    <p class="app-tagline">How much alcohol is still in your blood, and when it reaches zero.</p>
+                    <p class="app-desc">Tap a glass or a bottle and Alco-Clear estimates your blood alcohol with the
+                        Widmark formula: 27 Korean drinks — soju, beer, somaek, makgeolli, highballs, wine and whisky —
+                        in the sizes people actually pour, adjusted for body weight, sex, whether you ate and how fast
+                        you metabolise. A live curve marks the peak, the two legal thresholds at 0.03% and 0.08%, and
+                        the hour the countdown reaches 0.000%. Records stay in the browser. It does not tell you
+                        whether you can drive — the number is an estimate, and one drink means a taxi.</p>
+                    <ul class="chips">
+                        <li>27 drinks · glass &amp; bottle</li>
+                        <li>Widmark estimate</li>
+                        <li>0.03% · 0.08% marks</li>
+                        <li>Live decay curve</li>
+                        <li>No account</li>
+                        <li>Offline PWA</li>
+                    </ul>
+                    <div class="app-links">
+                        <a class="btn btn-small btn-solid" href="https://jjoljjol.github.io/alco-clear/"
+                            target="_blank" rel="noopener noreferrer">Open web app<span class="ext"
+                                aria-hidden="true"> ↗</span></a>
+                        <a class="btn btn-small btn-outline" href="https://jjoljjol.github.io/alco-clear/guide.html"
+                            target="_blank" rel="noopener noreferrer">Widmark guide<span class="ext"
+                                aria-hidden="true"> ↗</span></a>
+                        <a class="btn btn-small btn-outline" href="https://github.com/jjoljjol/alco-clear"
+                            target="_blank" rel="noopener noreferrer">View on GitHub<span class="ext"
+                                aria-hidden="true"> ↗</span></a>
+                    </div>
+                </div>
+                <div class="app-visual" aria-hidden="true">
+                    <div class="alco-visual">
+                        <div class="alco-frame">
+                            <div class="alco-top"><span>ALCO-CLEAR</span><span>BAC</span></div>
+                            <div class="alco-value">0.083<span>%</span></div>
+                            <div class="alco-label">Zero at 02:54</div>
+                            <svg class="alco-curve" viewBox="0 0 100 40" preserveAspectRatio="none">
+                                <line class="alco-limit danger" x1="0" y1="16" x2="100" y2="16" />
+                                <line class="alco-limit" x1="0" y1="28" x2="100" y2="28" />
+                                <path class="alco-line" d="M0 34 C 16 8, 38 4, 58 14 S 86 30, 100 37" />
+                            </svg>
+                            <div class="alco-bar"><span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <div class="app-group-head">
                 <h3>Android apps &middot; closed beta</h3>
                 <p>Bluetooth-only distance, no location coordinates collected. Both are waiting on Google Play review.</p>
             </div>
