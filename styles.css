@@ -781,6 +781,28 @@ a {
     --accent-soft: #fbeee9;
 }
 
+.app-clay {
+    --accent: #9c5b3a;
+    --accent-ink: #6f3f22;
+    --accent-soft: #f7ece2;
+}
+
+/* K-Folk Culture — 민속 소재 카드 */
+
+.kfc-visual {
+    display: grid;
+    place-items: center;
+    width: clamp(180px, 23vw, 240px);
+    aspect-ratio: 1;
+}
+
+.kfc-visual svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 14px 26px rgba(30, 20, 8, 0.18));
+}
+
 .tl-visual {
     display: grid;
     place-items: center;
@@ -2761,7 +2783,8 @@ body.board-locked {
     .caffeine-visual,
     .sigma-visual,
     .mg-visual,
-    .alco-visual {
+    .alco-visual,
+    .kfc-visual {
         width: 150px;
     }
 
@@ -2874,7 +2897,8 @@ body.board-locked {
     .deck-visual,
     .vocab-visual,
     .caffeine-visual,
-    .alco-visual {
+    .alco-visual,
+    .kfc-visual {
         width: 168px;
     }
 
