@@ -2815,7 +2815,8 @@ body.board-locked {
     background: none;
     font-size: 12.8px;
     line-height: 1.6;
-    white-space: pre;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 .board-prose-note {
