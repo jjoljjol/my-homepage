@@ -2765,6 +2765,16 @@ body.board-locked {
     font-weight: 650;
 }
 
+.board-prose img {
+    display: block;
+    width: 100%;
+    max-width: 460px;
+    height: auto;
+    margin: 1.4em auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
 .board-prose blockquote {
     margin: 1.2em 0;
     padding: 2px 0 2px 16px;

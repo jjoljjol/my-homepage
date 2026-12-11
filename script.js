@@ -145,10 +145,12 @@
             return '<code>' + code + '</code>';
         });
 
-        /* Images stay links — the board never loads a remote image. */
+        /* Images: drawn inline only from an https source; anything else stays a link. */
         text = text.replace(/!\[([^\]]*)\]\(\s*([^)\s]+)(?:\s+&quot;[^)]*&quot;)?\s*\)/g,
             function (m, alt, url) {
-                return makeLink(alt || 'image', url);
+                var safe = safeUrl(url);
+                if (!safe || !/^https:\/\//i.test(safe)) return makeLink(alt || 'image', url);
+                return '<img src="' + safe + '" alt="' + alt + '" loading="lazy" decoding="async">';
             });
 
         text = text.replace(/\[([^\]]*)\]\(\s*([^)\s]+)(?:\s+&quot;[^)]*&quot;)?\s*\)/g,
