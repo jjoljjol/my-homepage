@@ -872,9 +872,67 @@
                         <li><strong>1</strong><span>Fill in the form with the Gmail signed in to Play.</span></li>
                         <li><strong>2</strong><span>When the closed test opens, I email you the invite link.</span>
                         </li>
-                        <li><strong>3</strong><span>Install the app, try it, and tell me what breaks.</span></li>
+                        <li><strong>3</strong><span>Install the app and keep it for 14 days — then tell me what
+                                breaks.</span></li>
                     </ol>
                 </aside>
+            </div>
+
+            <!-- Beta test guide: environment and order -->
+            <div class="beta-guide">
+                <div class="beta-guide-head">
+                    <p class="section-label">Test guide · 테스트 환경과 순서</p>
+                    <h3>Two tests, two phones at most.</h3>
+                    <p>Every tester keeps the app installed for 14 days. Only the notification test needs a second
+                        phone — bring a friend, a partner, or a fellow dog walker.</p>
+                </div>
+                <div class="beta-guide-grid">
+                    <article class="beta-panel" aria-labelledby="beta-env-title">
+                        <p class="beta-panel-label" id="beta-env-title">What you need · 테스트 환경</p>
+                        <ul class="beta-check">
+                            <li><span>An Android phone</span> whose Google account is the one you put on the form —
+                                a closed-test link opens only for an invited account.</li>
+                            <li><span>Internet</span>, on every phone in the test.</li>
+                            <li><span>Bluetooth (BLE) on</span> — the radar is Bluetooth-only.</li>
+                            <li><span>Location permission allowed</span> — Android asks for it before any Bluetooth
+                                scan; the optional radar uses it only long enough to measure distance.</li>
+                            <li><span>Notification permission allowed</span> — the background alert is half of what
+                                we are testing.</li>
+                        </ul>
+                        <p class="beta-panel-note">Battery saver, or Bluetooth and notifications switched off, can
+                            delay the background push, and a few phones block it in deep sleep — so take this app off
+                            battery optimisation for the two weeks. No photos, contacts or real names are collected.
+                        </p>
+                    </article>
+                    <article class="beta-panel" aria-labelledby="beta-order-title">
+                        <p class="beta-panel-label" id="beta-order-title">Test order · 테스트 순서</p>
+                        <ol class="beta-flow">
+                            <li>
+                                <strong>Keep it 14 days — one person is enough.</strong>
+                                <p>Install the app and do not uninstall it for at least 14 days, opening it once or
+                                    twice along the way. What is being tested is that the install, the permissions
+                                    and the background service survive everyday use.</p>
+                            </li>
+                            <li>
+                                <strong>Live notification test — two phones, same place.</strong>
+                                <ol class="beta-substeps">
+                                    <li>Both phones install the app and allow Bluetooth, location and notifications.
+                                    </li>
+                                    <li>In onboarding, set preferences that match each other — walking style for
+                                        Tailradar, tags for Heart-beat — so the two accounts can find each other.
+                                    </li>
+                                    <li>Start more than 100&nbsp;m apart, then come into the same park or path until
+                                        you are within about 50&nbsp;m.</li>
+                                    <li>Check both states: the radar with the screen on, and the background push
+                                        with the screen off.</li>
+                                </ol>
+                            </li>
+                        </ol>
+                    </article>
+                </div>
+                <p class="beta-guide-ko">한국어 요약 — 안드로이드 폰에 앱을 설치한 뒤 <strong>14일 동안 삭제하지 않고
+                        유지</strong>해 주시고, 알림 테스트는 <strong>두 분이 100m 이상 떨어졌다가 같은 산책로에서 50m
+                        이내로 접근</strong>해 화면을 켠 레이더와 화면을 끈 백그라운드 알림을 함께 확인해 주세요.</p>
             </div>
         </section>
 
