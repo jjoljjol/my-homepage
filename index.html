@@ -10,7 +10,7 @@
         crossorigin="anonymous"></script>
     <title>AIorSI — Scientific Translator &amp; Indie Builder</title>
     <meta name="description"
-        content="AIorSI — molecular biology PhD, scientific translator and indie builder. Ten free browser apps (a caffeine sleep timer and its crash-gradient sequel, Vocab 10K, Sigma Desk, K-World Timeline, a meeting-cost clock, Alco-Clear, MyGoal, a government-grant eligibility radar and a Korean folk-material database with a story roulette), two privacy-first Bluetooth apps that never ask for your coordinates, and open-source desktop tools.">
+        content="AIorSI — molecular biology PhD, scientific translator and indie builder. Twelve free browser apps (a caffeine sleep timer and its crash-gradient sequel, Vocab 10K, Sigma Desk, K-World Timeline, a meeting-cost clock, Alco-Clear, MyGoal, a government-grant eligibility radar, a Korean folk-material database with a story roulette, and weekend festival radars for Korea and Thailand), two privacy-first Bluetooth apps that never ask for your coordinates, and open-source desktop tools.">
     <meta name="theme-color" content="#f7faf8">
     <meta name="author" content="AIorSI">
     <link rel="canonical" href="https://jjoljjol.github.io/my-homepage/">
@@ -79,7 +79,7 @@
                     <p class="hero-tagline">A molecular biology PhD who turns deep science into plain language and
                         simple products — on video, and in the apps below.</p>
                     <p class="hero-lede">AIorSI is where that work goes public: short videos on AI and biology, notes
-                        from whatever I am building, ten browser apps you can open right now, and two mobile apps that
+                        from whatever I am building, twelve browser apps you can open right now, and two mobile apps that
                         measure distance over Bluetooth — with an optional radar that uses your location briefly, only to measure distance.</p>
                     <div class="hero-actions">
                         <a class="btn btn-primary btn-youtube" href="https://www.youtube.com/@AIorSI" target="_blank"
@@ -182,7 +182,7 @@
             <div class="section-head">
                 <p class="section-label">Apps &amp; projects</p>
                 <h2 id="apps-title">Ten web apps you can open right now, and two on the way to the store.</h2>
-                <p class="section-sub">Everything below runs without an account. The ten browser apps open on any
+                <p class="section-sub">Everything below runs without an account. The twelve browser apps open on any
                     device and keep your records in the browser itself; the two Android apps find people nearby from
                     the Bluetooth signal already around you, with no map and no check-ins. Distance is estimated on
                     the phone, and nothing is pinned to a place. Heart-beat's optional 200&nbsp;m radar asks for
@@ -757,6 +757,154 @@
                             </g>
                         </svg>
                     </div>
+                </div>
+            </article>
+
+            <article class="app-card app-sky" aria-labelledby="festivalradar-title">
+                <div class="app-body">
+                    <div class="app-meta">
+                        <span class="app-badge">Web app</span>
+                        <span class="app-badge app-badge-quiet">Free · No sign-up · Korean</span>
+                    </div>
+                    <h3 id="festivalradar-title">Festival Radar <span class="app-hangul">축제레이더</span></h3>
+                    <p class="app-tagline">This weekend's Korean festivals — only the ones without rain and without
+                        the crowd.</p>
+                    <p class="app-desc">Thirty-six festivals nationwide, each scored on rain probability from the
+                        KMA short-range forecast and crowding from the Korea Tourism Organization's concentration
+                        forecast. Every one above 70% rain and the eleven above 1.5× the district average drop out,
+                        leaving 25; each card carries the dates, venue, admission fee and phone number, and the score
+                        with its arithmetic shown. One tap on “rain-proof only” leaves the indoor exhibitions. Three
+                        public datasets are collected daily at 06:00 KST rather than called by the browser, and the
+                        footer says plainly that the score is AIorSI's own formula, not an official figure.</p>
+                    <ul class="chips">
+                        <li>36 festivals scanned</li>
+                        <li>Rain · crowding score</li>
+                        <li>Rain-proof filter</li>
+                        <li>Daily 06:00 snapshot</li>
+                        <li>Offline PWA</li>
+                    </ul>
+                    <div class="app-links">
+                        <a class="btn btn-small btn-solid" href="https://jjoljjol.github.io/festival-radar/"
+                            target="_blank" rel="noopener noreferrer">Open Festival Radar<span class="ext"
+                                aria-hidden="true"> ↗</span></a>
+                        <a class="btn btn-small btn-outline" href="https://www.youtube.com/shorts/L4mkF3TLTpI"
+                            target="_blank" rel="noopener noreferrer">32-second short<span class="ext"
+                                aria-hidden="true"> ↗</span></a>
+                        <a class="btn btn-small btn-outline" href="https://github.com/jjoljjol/festival-radar"
+                            target="_blank" rel="noopener noreferrer">View on GitHub<span class="ext"
+                                aria-hidden="true"> ↗</span></a>
+                    </div>
+                </div>
+                <div class="app-visual" aria-hidden="true">
+                    <svg viewBox="0 0 240 240" width="100%" height="100%" role="presentation">
+                        <defs>
+                            <radialGradient id="frBg" cx="50%" cy="40%" r="62%">
+                                <stop offset="0%" stop-color="#eef5ff" />
+                                <stop offset="100%" stop-color="#dce9fb" />
+                            </radialGradient>
+                            <linearGradient id="frSweep" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#3b6fd4" stop-opacity=".32" />
+                                <stop offset="100%" stop-color="#3b6fd4" stop-opacity="0" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="120" cy="120" r="112" fill="url(#frBg)" />
+                        <g fill="none" stroke="#3b6fd4" stroke-opacity=".22">
+                            <circle cx="120" cy="120" r="92" />
+                            <circle cx="120" cy="120" r="65" />
+                            <circle cx="120" cy="120" r="38" />
+                        </g>
+                        <path d="M120 120 L120 28 A92 92 0 0 1 199 74 Z" fill="url(#frSweep)" />
+                        <line x1="120" y1="120" x2="120" y2="30" stroke="#3b6fd4" stroke-opacity=".65"
+                            stroke-width="1.4" />
+                        <g>
+                            <circle cx="88" cy="150" r="6" fill="#3b6fd4" />
+                            <circle cx="88" cy="150" r="13" fill="none" stroke="#3b6fd4" stroke-opacity=".45" />
+                            <circle cx="160" cy="100" r="4.5" fill="#1f9d72" fill-opacity=".85" />
+                            <circle cx="150" cy="168" r="5" fill="#d9a441" fill-opacity=".9" />
+                            <circle cx="74" cy="86" r="3.5" fill="#3b6fd4" fill-opacity=".55" />
+                        </g>
+                        <g font-family="ui-monospace, monospace" font-size="7.6" fill="#1d3f7a"
+                            letter-spacing=".8">
+                            <text x="24" y="34">12.12–12.13</text>
+                            <text x="24" y="46" fill="#4b6b9e">36 → 25</text>
+                        </g>
+                        <rect x="146" y="196" width="70" height="18" rx="9" fill="#1f9d72"
+                            fill-opacity=".14" stroke="#1f9d72" stroke-opacity=".45" />
+                        <text x="156" y="209" font-family="ui-monospace, monospace" font-size="7.4"
+                            fill="#137a58">rain-proof</text>
+                    </svg>
+                </div>
+            </article>
+
+            <article class="app-card app-mint" aria-labelledby="thaifestival-title">
+                <div class="app-body">
+                    <div class="app-meta">
+                        <span class="app-badge">Web app</span>
+                        <span class="app-badge app-badge-quiet">Free · No install · Thailand</span>
+                    </div>
+                    <h3 id="thaifestival-title">Thailand Festival Radar <span class="app-hangul">태국 축제 레이더</span></h3>
+                    <p class="app-tagline">Bangkok and Chiang Mai weekend festivals, with rain and PM2.5 on the same
+                        card.</p>
+                    <p class="app-desc">Tourism Authority of Thailand festival data overlaid with each city's
+                        weekend rain probability, feels-like temperature, PM2.5 and UV, so the weekend picks are the
+                        ones that are neither wet nor hazy. There is no crowding forecast for Thailand, so public
+                        holidays and event type stand in as a proxy — and the page says so instead of implying a
+                        crowd number. Events beyond the forecast horizon, such as the ICONSIAM countdown from 27 to
+                        31 December with free standing areas, keep their score without a weather penalty. PM2.5 is
+                        in the Thai app only; the Korean one does not have it yet.</p>
+                    <ul class="chips">
+                        <li>Bangkok · Chiang Mai</li>
+                        <li>Rain · PM2.5 · UV</li>
+                        <li>Holiday proxy</li>
+                        <li>Countdown events</li>
+                        <li>Offline PWA</li>
+                    </ul>
+                    <div class="app-links">
+                        <a class="btn btn-small btn-solid" href="https://jjoljjol.github.io/thailand-festival-radar/"
+                            target="_blank" rel="noopener noreferrer">Open Thailand Radar<span class="ext"
+                                aria-hidden="true"> ↗</span></a>
+                        <a class="btn btn-small btn-outline" href="https://www.youtube.com/shorts/L4mkF3TLTpI"
+                            target="_blank" rel="noopener noreferrer">32-second short<span class="ext"
+                                aria-hidden="true"> ↗</span></a>
+                        <a class="btn btn-small btn-outline"
+                            href="https://github.com/jjoljjol/thailand-festival-radar" target="_blank"
+                            rel="noopener noreferrer">View on GitHub<span class="ext"
+                                aria-hidden="true"> ↗</span></a>
+                    </div>
+                </div>
+                <div class="app-visual" aria-hidden="true">
+                    <svg viewBox="0 0 240 240" width="100%" height="100%" role="presentation">
+                        <defs>
+                            <radialGradient id="tfrBg" cx="50%" cy="40%" r="62%">
+                                <stop offset="0%" stop-color="#eefaf4" />
+                                <stop offset="100%" stop-color="#ddf3e8" />
+                            </radialGradient>
+                            <linearGradient id="tfrSweep" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#12876a" stop-opacity=".3" />
+                                <stop offset="100%" stop-color="#12876a" stop-opacity="0" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="120" cy="120" r="112" fill="url(#tfrBg)" />
+                        <g fill="none" stroke="#12876a" stroke-opacity=".22">
+                            <circle cx="120" cy="120" r="92" />
+                            <circle cx="120" cy="120" r="65" />
+                            <circle cx="120" cy="120" r="38" />
+                        </g>
+                        <path d="M120 120 L120 28 A92 92 0 0 1 199 74 Z" fill="url(#tfrSweep)" />
+                        <line x1="120" y1="120" x2="120" y2="30" stroke="#12876a" stroke-opacity=".6"
+                            stroke-width="1.4" />
+                        <g>
+                            <circle cx="94" cy="98" r="6" fill="#12876a" />
+                            <circle cx="94" cy="98" r="13" fill="none" stroke="#12876a" stroke-opacity=".45" />
+                            <circle cx="158" cy="146" r="4.5" fill="#d9a441" fill-opacity=".9" />
+                            <circle cx="80" cy="158" r="4" fill="#3b6fd4" fill-opacity=".7" />
+                            <circle cx="150" cy="76" r="3.5" fill="#12876a" fill-opacity=".55" />
+                        </g>
+                        <text x="24" y="34" font-family="ui-monospace, monospace" font-size="7.6" fill="#0d6b52"
+                            letter-spacing=".8">BKK 40% · CNX 0%</text>
+                        <text x="24" y="46" font-family="ui-monospace, monospace" font-size="7.6" fill="#3c7d6b"
+                            letter-spacing=".8">PM2.5 yellow</text>
+                    </svg>
                 </div>
             </article>
 
