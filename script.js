@@ -24,7 +24,7 @@
 
     /* Reveal sections as they enter the viewport */
     var revealTargets = document.querySelectorAll(
-        '.section-head, .app-card, .repo-card, .contact-card, .about-copy, .about-list, .board-panel'
+        '.section-head, .app-card, .repo-card, .contact-card, .notice-card, .about-copy, .about-list, .board-panel'
     );
 
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
