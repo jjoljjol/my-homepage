@@ -2916,6 +2916,14 @@ body.board-locked {
     box-shadow: var(--shadow-sm);
 }
 
+.notice-books {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.notice-section .notice-card + .notice-card {
+    margin-top: 18px;
+}
+
 .notice-meta {
     display: flex;
     flex-wrap: wrap;
