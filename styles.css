@@ -447,6 +447,30 @@ a {
     color: var(--ink-3);
 }
 
+.now-yt {
+    align-items: flex-start;
+}
+
+.now-yt .now-dot {
+    margin-top: 6px;
+}
+
+.now-yt .now-text {
+    gap: 3px;
+}
+
+.now-yt .now-text em a {
+    color: var(--ink);
+    font-weight: 650;
+    text-decoration: underline;
+    text-decoration-color: rgba(16, 27, 45, 0.28);
+    text-underline-offset: 2px;
+}
+
+.now-yt .now-text em a:hover {
+    text-decoration-color: currentColor;
+}
+
 .now-arrow {
     margin-left: auto;
     color: var(--ink-3);
