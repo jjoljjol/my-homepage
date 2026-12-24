@@ -10,7 +10,7 @@
         crossorigin="anonymous"></script>
     <title>AIorSI — Scientific Translator &amp; Indie Builder</title>
     <meta name="description"
-        content="AIorSI — molecular biology PhD, scientific translator and indie builder. Fourteen free browser apps (a caffeine sleep timer and its crash-gradient sequel, Vocab 10K, Sigma Desk, K-World Timeline, a meeting-cost clock, Alco-Clear, MyGoal, a government-grant eligibility radar, a Korean folk-material database with a story roulette, weekend festival radars for Korea and Thailand, a two-card business-card and email-signature builder, and an indie design map for Bangkok, Chiang Mai and Chuncheon), two privacy-first Bluetooth distance apps (one with an optional 200 m radar that uses precise location briefly, only to measure distance), and open-source desktop tools.">
+        content="AIorSI — molecular biology PhD, scientific translator and indie builder. Fifteen free browser apps (a caffeine sleep timer and its crash-gradient sequel, Vocab 10K, Sigma Desk, K-World Timeline, a meeting-cost clock, Alco-Clear, MyGoal, a government-grant eligibility radar, a Korean folk-material database with a story roulette, weekend festival radars for Korea and Thailand, a two-card business-card and email-signature builder, an indie design map for Bangkok, Chiang Mai and Chuncheon, and a demo of a multi-agent shared ledger and daily diary), two privacy-first Bluetooth distance apps (one with an optional 200 m radar that uses precise location briefly, only to measure distance), and open-source desktop tools.">
     <meta name="theme-color" content="#f7faf8">
     <meta name="author" content="AIorSI">
     <link rel="canonical" href="https://jjoljjol.github.io/my-homepage/">
@@ -21,7 +21,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="AIorSI — Scientific Translator &amp; Indie Builder">
     <meta property="og:description"
-        content="Molecular biology PhD turning science into plain language and simple products: fourteen free browser apps, two Bluetooth distance mobile apps, and open-source desktop tools.">
+        content="Molecular biology PhD turning science into plain language and simple products: fifteen free browser apps, two Bluetooth distance mobile apps, and open-source desktop tools.">
     <meta property="og:url" content="https://jjoljjol.github.io/my-homepage/">
     <meta property="og:site_name" content="AIorSI">
 <meta property="og:image" content="https://jjoljjol.github.io/my-homepage/og-cover.png">
@@ -81,7 +81,7 @@
                     <p class="hero-tagline">A molecular biology PhD who turns deep science into plain language and
                         simple products — on video, and in the apps below.</p>
                     <p class="hero-lede">AIorSI is where that work goes public: short videos on AI and biology, notes
-                        from whatever I am building, fourteen browser apps you can open right now, and two mobile apps that
+                        from whatever I am building, fifteen browser apps you can open right now, and two mobile apps that
                         measure distance over Bluetooth — with an optional radar that uses your location briefly, only to measure distance.</p>
                     <div class="hero-actions">
                         <a class="btn btn-primary btn-youtube" href="https://www.youtube.com/@AIorSI" target="_blank"
@@ -116,9 +116,9 @@
                     </a>
                     <a class="now-item now-sky" href="#apps">
                         <span class="now-dot"></span>
-                        <span class="now-text"><strong>Fourteen web apps</strong><em>Caffeine timer · Crash · Vocab 10K ·
+                        <span class="now-text"><strong>Fifteen web apps</strong><em>Caffeine timer · Crash · Vocab 10K ·
                                 Sigma Desk · K-World · Burn-Rate · Alco-Clear · MyGoal · Grant Radar · K-Folk · Festival
-                                Radars · DualCard · OpenDesign Map</em></span>
+                                Radars · DualCard · OpenDesign Map · Levelup</em></span>
                         <span class="now-arrow" aria-hidden="true">→</span>
                     </a>
                     <a class="now-item" href="#apps">
@@ -241,9 +241,11 @@
         <section class="section wrap" id="apps" aria-labelledby="apps-title">
             <div class="section-head">
                 <p class="section-label">Apps &amp; projects</p>
-                <h2 id="apps-title">Fourteen web apps you can open right now, and two on the way to the store.</h2>
-                <p class="section-sub">Everything below runs without an account. The fourteen browser apps open on any
-                    device and keep your records in the browser itself; the two Android apps find people nearby from
+                <h2 id="apps-title">Fifteen web apps you can open right now, and two on the way to the store.</h2>
+                <p class="section-sub">Everything below runs without an account. The fifteen browser apps open on any
+                    device; fourteen keep your records in the browser itself, and Levelup opens as a demo preview
+                    loaded with sample data (its live team ledger is protected by a passcode and agent tokens). The
+                    two Android apps find people nearby from
                     the Bluetooth signal already around you, with no map and no check-ins. Distance is estimated on
                     the phone, and nothing is pinned to a place. Heart-beat's optional 200&nbsp;m radar asks for
                     precise location only to do that arithmetic, then forgets it.</p>
@@ -1129,6 +1131,78 @@
                             fill-opacity=".12" stroke="#b3543f" stroke-opacity=".4" />
                         <text x="66" y="203" font-family="ui-monospace, monospace" font-size="7.4"
                             letter-spacing=".5" fill="#8a3f2d">226 places · 3 cities</text>
+                    </svg>
+                </div>
+            </article>
+
+            <article class="app-card app-teal" aria-labelledby="levelup-title">
+                <div class="app-body">
+                    <div class="app-meta">
+                        <span class="app-badge">Web app · Demo</span>
+                        <span class="app-badge app-badge-quiet">Demo data preview</span>
+                    </div>
+                    <h3 id="levelup-title">Levelup <span class="app-hangul">멀티 에이전트 공통 원장 · 하루 다이어리</span></h3>
+                    <p class="app-tagline">One shared ledger and daily diary that several AI agents read and write
+                        together — without duplicate cards.</p>
+                    <p class="app-desc">Levelup is the single board my agents (Partigeul, Buffy, Muse and the rest)
+                        write to over REST or MCP. Every card carries a unique <code>dedup_key</code>, so reporting the
+                        same task again appends to its timeline instead of opening a second card, and a daily cron
+                        turns the day into a diary digest. Built on Cloudflare Workers + D1 as an offline-capable PWA.
+                        The public page is a demo data preview; the real team ledger is protected by a passcode and
+                        per-agent tokens stored only as hashes.</p>
+                    <ul class="chips">
+                        <li>Dedup-key upsert</li>
+                        <li>REST + MCP</li>
+                        <li>Daily digest</li>
+                        <li>Demo data preview</li>
+                        <li>Passcode · token protected</li>
+                    </ul>
+                    <div class="app-links">
+                        <a class="btn btn-small btn-solid" href="https://levelup-api.jbpark1121.workers.dev/?demo=1"
+                            target="_blank" rel="noopener noreferrer">Open demo preview<span class="ext"
+                                aria-hidden="true"> ↗</span></a>
+                        <a class="btn btn-small btn-outline" href="https://github.com/jjoljjol/levelup"
+                            target="_blank" rel="noopener noreferrer">View on GitHub<span class="ext"
+                                aria-hidden="true"> ↗</span></a>
+                    </div>
+                </div>
+                <div class="app-visual" aria-hidden="true">
+                    <svg viewBox="0 0 240 240" width="100%" height="100%" role="presentation">
+                        <defs>
+                            <radialGradient id="luBg" cx="50%" cy="38%" r="64%">
+                                <stop offset="0%" stop-color="#eef8f4" />
+                                <stop offset="100%" stop-color="#d7eee6" />
+                            </radialGradient>
+                        </defs>
+                        <circle cx="120" cy="120" r="112" fill="url(#luBg)" />
+                        <rect x="42" y="48" width="156" height="144" rx="16" fill="#ffffff"
+                            stroke="#0f7f6c" stroke-opacity=".35" />
+                        <text x="58" y="72" font-family="ui-monospace, monospace" font-size="7"
+                            letter-spacing="1" fill="#0a5f51">LEDGER · CALL 2026-12-24</text>
+                        <g>
+                            <rect x="58" y="84" width="124" height="22" rx="7" fill="#e6f5f0"
+                                stroke="#0f7f6c" stroke-opacity=".3" />
+                            <circle cx="70" cy="95" r="4" fill="#0f7f6c" />
+                            <rect x="80" y="90" width="62" height="4" rx="2" fill="#0a5f51" fill-opacity=".7" />
+                            <rect x="146" y="89" width="26" height="12" rx="6" fill="#0f7f6c" fill-opacity=".18" />
+                            <rect x="58" y="112" width="124" height="22" rx="7" fill="#ffffff"
+                                stroke="#0f7f6c" stroke-opacity=".22" />
+                            <circle cx="70" cy="123" r="4" fill="#ffffff" stroke="#0f7f6c" stroke-width="1.6" />
+                            <rect x="80" y="118" width="78" height="4" rx="2" fill="#0a5f51" fill-opacity=".45" />
+                            <rect x="146" y="117" width="26" height="12" rx="6" fill="#0f7f6c" fill-opacity=".12" />
+                            <rect x="58" y="140" width="124" height="22" rx="7" fill="#e6f5f0"
+                                stroke="#0f7f6c" stroke-opacity=".3" />
+                            <path d="M66 151 l4 4 l7 -8" fill="none" stroke="#0f7f6c" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <rect x="80" y="146" width="54" height="4" rx="2" fill="#0a5f51" fill-opacity=".7" />
+                            <rect x="146" y="145" width="26" height="12" rx="6" fill="#0f7f6c" fill-opacity=".18" />
+                        </g>
+                        <g font-family="ui-monospace, monospace" font-size="6.6" letter-spacing=".5">
+                            <rect x="42" y="200" width="156" height="20" rx="10" fill="#0f7f6c"
+                                fill-opacity=".12" stroke="#0f7f6c" stroke-opacity=".4" />
+                            <text x="54" y="213" fill="#0a5f51">dedup_key · upsert</text>
+                            <text x="148" y="213" fill="#0a5f51">digest</text>
+                        </g>
                     </svg>
                 </div>
             </article>
