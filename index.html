@@ -138,7 +138,7 @@
                     </a>
                     <a class="now-item now-rose" href="#apps">
                         <span class="now-dot"></span>
-                        <span class="now-text"><strong>Heart-beat</strong><em>Blind matching radar · Thailand &amp;
+                        <span class="now-text"><strong>Heart-beat</strong><em>Proximity alert radar · 18+ · Thailand &amp;
                                 Singapore</em></span>
                         <span class="now-arrow" aria-hidden="true">→</span>
                     </a>
@@ -262,8 +262,8 @@
                     with sample data (its live team ledger is protected by a passcode and agent tokens). MyPolarBase is
                     a simulated station window: its weather and scenery are virtual, and its ramen, hot bar and hot
                     cocoa are digital tasting scenes, not real delivery. The Bluetooth
-                    Android apps find people nearby from
-                    the Bluetooth signal already around you, with no map and no check-ins. Distance is estimated on
+                    Android apps read the Bluetooth signal already around you to detect nearby devices, with no map
+                    and no check-ins. Distance is estimated on
                     the phone, and nothing is pinned to a place. Heart-beat's optional 200&nbsp;m radar asks for
                     precise location only to do that arithmetic, then forgets it.</p>
             </div>
@@ -580,6 +580,7 @@
                     <div class="app-meta">
                         <span class="app-badge">Web app</span>
                         <span class="app-badge app-badge-quiet">Free · No install · Offline</span>
+                        <span class="app-badge app-badge-quiet">Adults 19+</span>
                     </div>
                     <h3 id="alcoclear-title">Alco-Clear <span class="app-hangul">알코올 분해 타이머</span></h3>
                     <p class="app-tagline">How much alcohol is still in your blood, and when it reaches zero.</p>
@@ -587,14 +588,16 @@
                         Widmark formula: 27 Korean drinks — soju, beer, somaek, makgeolli, highballs, wine and whisky —
                         in the sizes people actually pour, adjusted for body weight, sex, whether you ate and how fast
                         you metabolise. A live curve marks the peak, the two legal thresholds at 0.03% and 0.08%, and
-                        the hour the countdown reaches 0.000%. Records stay in the browser. It does not tell you
-                        whether you can drive — the number is an estimate, and one drink means a taxi.</p>
+                        the hour the countdown reaches 0.000%. Records stay in the browser. It is meant for adults
+                        aged 19 and over (Korea's legal drinking age), and it does not tell you whether you can
+                        drive — the number is an estimate, and one drink means a taxi.</p>
                     <ul class="chips">
                         <li>27 drinks · glass &amp; bottle</li>
                         <li>Widmark estimate</li>
                         <li>0.03% · 0.08% marks</li>
                         <li>Live decay curve</li>
                         <li>No account</li>
+                        <li>Adults 19+</li>
                         <li>Offline PWA</li>
                     </ul>
                     <div class="app-links">
@@ -1394,7 +1397,7 @@
 
             <div class="app-group-head">
                 <h3>Android apps &middot; closed testing</h3>
-                <p>Bluetooth-only distance by default; an optional 200 m radar uses precise location briefly, only to measure distance. Closed testing is now under way on Google Play — Tailradar, Heart-beat, DualCard and Back to Start Compass.</p>
+                <p>Bluetooth-only distance by default; an optional 200 m radar uses precise location briefly, only to measure distance. Closed testing is now under way on Google Play — Tailradar and Heart-beat (below), plus DualCard (the web app above) and Back to Start Compass; all four are in the <a href="#beta">Beta list</a>.</p>
             </div>
 
             <article class="app-card app-mint" aria-labelledby="tailradar-title">
@@ -1440,16 +1443,18 @@
                         <span class="app-badge app-badge-quiet">18+</span>
                     </div>
                     <h3 id="heartbeat-title">Heart-beat</h3>
-                    <p class="app-tagline">A blind matching radar for adults in the same place.</p>
-                    <p class="app-desc">Heart-beat lets people nearby notice each other without photos, names or
-                        profiles — tags and text only, adults 18 and over. The Bluetooth mode needs no coordinates at
+                    <p class="app-tagline">A consent-based proximity alert radar for adults aged 18 and over.</p>
+                    <p class="app-desc">Heart-beat reads Bluetooth signal strength to let you know when another
+                        Heart-beat device is close by. There are no photos, names or profiles — only tags and text —
+                        and a text chat opens only when both people agree. The Bluetooth mode needs no coordinates at
                         all; an optional 200&nbsp;m radar uses precise location just long enough to measure distance,
-                        and the record expires within 24 hours.</p>
+                        and the record expires within 24 hours. Blocking and reporting are built in, and the app is
+                        for adults aged 18 and over only.</p>
                     <ul class="chips">
                         <li>18+</li>
                         <li>Zero-GPS Bluetooth</li>
                         <li>Optional 200 m radar</li>
-                        <li>No photos</li>
+                        <li>Mutual consent</li>
                         <li>24 h auto-delete</li>
                     </ul>
                     <div class="app-links">
@@ -1487,7 +1492,7 @@
                         </li>
                         <li>
                             <span class="beta-app-name">Heart-beat <em>하트비트</em></span>
-                            <span class="beta-app-desc">Blind matching radar · 18+ · Thailand &amp; Singapore</span>
+                            <span class="beta-app-desc">Proximity alert radar · 18+ · Thailand &amp; Singapore</span>
                         </li>
                         <li>
                             <span class="beta-app-name">DualCard <em>내명함만들기</em></span>
@@ -1503,6 +1508,8 @@
                             rel="noopener noreferrer">Join the beta test<span class="arrow"
                                 aria-hidden="true">→</span></a>
                         <span class="beta-note">Google Form · 30 seconds · 테스터 신청</span>
+                        <p class="beta-purpose">The Gmail you enter is used only to send your Google Play closed-test
+                            invite. · 입력한 Gmail 주소는 클로즈드 테스트 초대 전송에만 사용합니다.</p>
                     </div>
                 </div>
                 <aside class="beta-side" aria-label="Beta status">
@@ -1561,7 +1568,7 @@
                                     <li>Both phones install the app and allow Bluetooth, location and notifications.
                                     </li>
                                     <li>In onboarding, set preferences that match each other — walking style for
-                                        Tailradar, tags for Heart-beat — so the two accounts can find each other.
+                                        Tailradar, tags for Heart-beat — so the two phones can detect each other.
                                     </li>
                                     <li>Start more than 100&nbsp;m apart, then come into the same park or path until
                                         you are within about 50&nbsp;m.</li>
@@ -1757,7 +1764,8 @@
                     <p class="section-label">Contact</p>
                     <h2 id="contact-title">Say hello.</h2>
                     <p class="contact-copy">Research collaboration, a question for the channel, a strange idea, or a
-                        bug in one of the apps — a post on the board is the fastest way to reach me.</p>
+                        bug in one of the apps — a post on the board, or a private email to jbpark1121@gmail.com, is
+                        the fastest way to reach me.</p>
                 </div>
                 <div class="contact-actions">
                     <a class="btn btn-primary" href="https://github.com/jjoljjol/my-homepage/issues/new"
@@ -1768,6 +1776,8 @@
                         @AIorSI</a>
                     <div class="contact-links">
                         <a href="https://github.com/jjoljjol" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <span aria-hidden="true">·</span>
+                        <a href="mailto:jbpark1121@gmail.com">jbpark1121@gmail.com</a>
                         <span aria-hidden="true">·</span>
                         <a href="https://www.youtube.com/@jjol_jjoli_craft" target="_blank"
                             rel="noopener noreferrer">@jjol_jjoli_craft</a>
