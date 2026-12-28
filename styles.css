@@ -1938,6 +1938,14 @@ a {
     color: rgba(238, 247, 242, 0.6);
 }
 
+.beta-purpose {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: rgba(238, 247, 242, 0.82);
+}
+
 .beta-side {
     padding: clamp(20px, 2.6vw, 28px);
     border: 1px solid rgba(238, 247, 242, 0.16);
