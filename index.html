@@ -34,6 +34,7 @@
     <link rel="icon"
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310201b'/%3E%3Ctext x='32' y='42' font-family='system-ui,-apple-system,sans-serif' font-size='21' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="column-lens.css">
 </head>
 
 <body id="top">
@@ -1824,6 +1825,20 @@
                 <h2 class="board-modal-title" id="board-modal-title"></h2>
                 <button type="button" class="board-modal-close" id="board-modal-close" aria-label="Close post">✕</button>
             </header>
+            <!-- Special Column (Issue #40) reading lens — hidden for every other post -->
+            <div class="column-lens" id="column-lens" role="group" aria-label="Reading lens" hidden>
+                <div class="column-lens-tabs">
+                    <button type="button" class="column-lens-tab is-active" data-lens="original"
+                        aria-pressed="true">원문</button>
+                    <button type="button" class="column-lens-tab" data-lens="researcher"
+                        aria-pressed="false">🔬 연구원</button>
+                    <button type="button" class="column-lens-tab" data-lens="worker"
+                        aria-pressed="false">💼 3줄</button>
+                    <button type="button" class="column-lens-tab" data-lens="friendly"
+                        aria-pressed="false">🙂 쉬운 해설</button>
+                </div>
+                <span class="column-lens-badge" id="column-lens-badge" aria-live="polite" hidden></span>
+            </div>
             <div class="board-modal-body board-prose" id="board-modal-body"></div>
             <footer class="board-modal-foot">
                 <a class="board-modal-comments" id="board-modal-comments" href="#" target="_blank"
@@ -1834,6 +1849,7 @@
         </div>
     </dialog>
 
+    <script src="column-lens.js"></script>
     <script src="script.js"></script>
 </body>
 
