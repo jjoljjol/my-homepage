@@ -792,6 +792,11 @@
         if (modalNum) modalNum.textContent = post.number ? '#' + post.number : '';
         modalBody.innerHTML = renderMarkdown(post.body);
 
+        /* Special Column (#40) only: the reading-lens bar re-renders this post. */
+        if (window.ColumnLens) {
+            window.ColumnLens.open(post, modalBody, modalBody.innerHTML);
+        }
+
         /* A post with an attached PDF gets slides above its text. */
         var pdfUrl = findPdfUrl(post.body);
         if (pdfUrl) mountPdfViewer(pdfUrl); else destroyPdfViewer();
@@ -829,6 +834,7 @@
     if (modal) {
         modal.addEventListener('close', function () {
             destroyPdfViewer();
+            if (window.ColumnLens) window.ColumnLens.close();
             document.body.classList.remove('board-locked');
             if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
         });
